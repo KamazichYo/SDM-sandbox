@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0b1030">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Опыты — песочница физики</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="gl"></canvas>
+
+<header id="top">
+  <div class="brand">ОПЫТЫ</div>
+  <div class="stat" id="stat"></div>
+  <div class="sp"></div>
+  <button class="rb" id="bView" aria-label="Режим вида"></button>
+  <button class="rb" id="bPause" aria-label="Пауза"></button>
+  <button class="rb" id="bClear" aria-label="Очистить"></button>
+  <button class="rb" id="bInfo" aria-label="Справка"></button>
+</header>
+
+<div id="hint">Выбери вещество и води пальцем по полю.<br><b>Два пальца</b> — вращать и приближать</div>
+
+<section id="settings" class="hidden">
+  <label>Срез спереди <output id="oCut">0</output><input type="range" id="rCut" min="0" max="47" value="0"></label>
+  <label id="lDepth">Глубина кисти в 2D <output id="oDepth">48</output><input type="range" id="rDepth" min="1" max="48" value="48"></label>
+  <div class="row"><span>Скорость</span><div class="chips" id="speeds"><button data-v="0.5">×½</button><button data-v="1" class="on">×1</button><button data-v="2">×2</button><button data-v="3">×3</button></div></div>
+</section>
+
+<footer id="dock">
+  <div id="mats"></div>
+  <div id="row2">
+    <label class="size"><span>Кисть <output id="oSize">3</output></span><input type="range" id="rSize" min="1" max="8" value="3"></label>
+    <button class="rb wide" id="bCam"></button>
+    <button class="rb" id="bGear" aria-label="Настройки"></button>
+  </div>
+</footer>
+
+<div id="modal" class="hidden"></div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
