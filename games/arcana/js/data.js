@@ -29,7 +29,7 @@ export const CARDS = {};
 function card(id, o) { CARDS[id] = { id, ...o }; }
 
 card('archer', {
-  name: 'Лучник', icon: '🏹', color: '#4ade80', role: 'Одна цель', type: 'phys',
+  name: 'Лучник', color: '#4ade80', role: 'Одна цель', type: 'phys',
   dmg: 9, rate: 0.75, target: 'first',
   desc: 'Быстрые выстрелы по первому врагу. Каждый 5-й выстрел наносит двойной урон.',
   facts: () => ['Каждый 5-й выстрел ×2'],
@@ -41,7 +41,7 @@ card('archer', {
 });
 
 card('pyro', {
-  name: 'Огнемаг', icon: '🔥', color: '#fb923c', role: 'Поджог', type: 'magic',
+  name: 'Огнемаг', color: '#fb923c', role: 'Поджог', type: 'magic',
   dmg: 7, rate: 1.1, target: 'first',
   desc: 'Поджигает цель: горение наносит магический урон 3 секунды и не складывается.',
   facts: () => ['Горение 80% урона/сек, 3 с'],
@@ -51,7 +51,7 @@ card('pyro', {
 });
 
 card('frost', {
-  name: 'Ледяная ведьма', icon: '❄️', color: '#67e8f9', role: 'Замедление', type: 'magic',
+  name: 'Ледяная ведьма', color: '#67e8f9', role: 'Замедление', type: 'magic',
   dmg: 5, rate: 1.2, target: 'first',
   desc: 'Замедляет врагов. Чем выше ранг — тем сильнее замедление.',
   facts: r => ['Замедление ' + pct(Math.min(0.65, 0.2 + 0.05 * r)) + ', 2 с'],
@@ -61,7 +61,7 @@ card('frost', {
 });
 
 card('poison', {
-  name: 'Отравитель', icon: '🐍', color: '#a3e635', role: 'Яд (стаки)', type: 'true',
+  name: 'Отравитель', color: '#a3e635', role: 'Яд (стаки)', type: 'true',
   dmg: 4, rate: 0.9, target: 'first',
   desc: 'Яд складывается и игнорирует броню. Каждый удар добавляет заряд яда на 4 секунды.',
   facts: r => ['Макс. зарядов ' + (6 + r * 2)],
@@ -71,7 +71,7 @@ card('poison', {
 });
 
 card('bomber', {
-  name: 'Бомбардир', icon: '💣', color: '#f87171', role: 'Область', type: 'phys',
+  name: 'Бомбардир', color: '#f87171', role: 'Область', type: 'phys',
   dmg: 14, rate: 1.7, target: 'first',
   desc: 'Медленная бомба взрывается и бьёт по области. Лучший друг против толпы.',
   facts: r => ['Радиус взрыва ' + (40 + r * 4)],
@@ -85,7 +85,7 @@ card('bomber', {
 });
 
 card('thunder', {
-  name: 'Громовержец', icon: '⚡', color: '#fde047', role: 'Цепь молний', type: 'magic',
+  name: 'Громовержец', color: '#fde047', role: 'Цепь молний', type: 'magic',
   dmg: 8, rate: 1.1, target: 'first',
   desc: 'Молния перескакивает между врагами, теряя 20% урона с каждым прыжком.',
   facts: r => ['Целей: ' + (2 + Math.floor(r / 2))],
@@ -112,7 +112,7 @@ card('thunder', {
 });
 
 card('sniper', {
-  name: 'Снайпер', icon: '🎯', color: '#c084fc', role: 'Крит по сильнейшему', type: 'phys',
+  name: 'Снайпер', color: '#c084fc', role: 'Крит по сильнейшему', type: 'phys',
   dmg: 38, rate: 2.3, target: 'strong',
   desc: 'Редкие, но мощные выстрелы по самому живучему врагу. Может нанести критический урон ×2.5.',
   facts: r => ['Шанс крита ' + pct(0.2 + 0.03 * r)],
@@ -123,7 +123,7 @@ card('sniper', {
 });
 
 card('gunner', {
-  name: 'Пулемётчик', icon: '🔫', color: '#94a3b8', role: 'Разгон', type: 'phys',
+  name: 'Пулемётчик', color: '#94a3b8', role: 'Разгон', type: 'phys',
   dmg: 3.5, rate: 0.5, target: 'first',
   desc: 'С каждым выстрелом по одной цели стреляет всё быстрее (до ×3). Смена цели сбрасывает разгон.',
   facts: () => ['Разгон до ×3 скорости'],
@@ -135,21 +135,21 @@ card('gunner', {
 });
 
 card('bard', {
-  name: 'Бард', icon: '🎵', color: '#f472b6', role: 'Поддержка: скорость', type: 'support', support: 'bard',
+  name: 'Бард', color: '#f472b6', role: 'Поддержка: скорость', type: 'support', support: 'bard',
   dmg: 0, rate: 1, target: 'first',
   desc: 'Не стреляет. Соседние (по сторонам) башни атакуют быстрее.',
   facts: r => ['Скорость атаки соседей +' + pct(0.10 + 0.05 * r)],
 });
 
 card('banner', {
-  name: 'Знаменосец', icon: '🚩', color: '#fb7185', role: 'Поддержка: урон', type: 'support', support: 'banner',
+  name: 'Знаменосец', color: '#fb7185', role: 'Поддержка: урон', type: 'support', support: 'banner',
   dmg: 0, rate: 1, target: 'first',
   desc: 'Не стреляет. Соседние (по сторонам) башни наносят больше урона.',
   facts: r => ['Урон соседей +' + pct(0.12 + 0.06 * r)],
 });
 
 card('reaper', {
-  name: 'Жнец', icon: '⚔️', color: '#e879f9', role: 'Казнь', type: 'phys',
+  name: 'Жнец', color: '#e879f9', role: 'Казнь', type: 'phys',
   dmg: 10, rate: 1.0, target: 'weak',
   desc: 'Бьёт самого раненого врага и мгновенно добивает тех, у кого мало здоровья. Боссы получают лишь повышенный урон.',
   facts: r => ['Казнь при HP < ' + pct(0.15 + 0.025 * r)],
@@ -166,7 +166,7 @@ card('reaper', {
 });
 
 card('joker', {
-  name: 'Шут', icon: '🃏', color: '#facc15', role: 'Подмена', type: 'phys', wild: true,
+  name: 'Шут', color: '#facc15', role: 'Подмена', type: 'phys', wild: true,
   dmg: 6, rate: 0.9, target: 'first',
   desc: 'Сливается с ЛЮБОЙ башней того же ранга и превращает её в башню того же класса ранга выше. Если слить двух шутов — получишь случайную карту.',
   facts: () => ['Универсальное слияние'],
@@ -176,7 +176,7 @@ card('joker', {
 });
 
 card('alchemist', {
-  name: 'Алхимик', icon: '⚗️', color: '#38bdf8', role: 'Экономика', type: 'magic',
+  name: 'Алхимик', color: '#38bdf8', role: 'Экономика', type: 'magic',
   dmg: 5, rate: 1.3, target: 'first',
   desc: 'Каждый удар приносит ману. Слабый урон, но помогает быстрее призывать новых героев.',
   facts: r => ['+' + (0.6 * r).toFixed(1) + ' маны за удар'],
@@ -186,7 +186,7 @@ card('alchemist', {
 });
 
 card('chrono', {
-  name: 'Хрономаг', icon: '⏳', color: '#2dd4bf', role: 'Оглушение', type: 'magic',
+  name: 'Хрономаг', color: '#2dd4bf', role: 'Оглушение', type: 'magic',
   dmg: 4, rate: 1.3, target: 'first',
   desc: 'Каждый 3-й выстрел оглушает цель. У боссов сопротивление оглушению.',
   facts: r => ['Оглушение ' + (0.45 + 0.08 * r).toFixed(2) + ' с'],
@@ -198,7 +198,7 @@ card('chrono', {
 });
 
 card('hexer', {
-  name: 'Проклинатель', icon: '🔮', color: '#a78bfa', role: 'Уязвимость', type: 'magic',
+  name: 'Проклинатель', color: '#a78bfa', role: 'Уязвимость', type: 'magic',
   dmg: 3, rate: 1.2, target: 'first',
   desc: 'Накладывает проклятие: цель получает больше урона от ВСЕХ источников 4 секунды.',
   facts: r => ['Уязвимость +' + pct(0.08 + 0.04 * r)],
@@ -211,16 +211,16 @@ export const CARD_IDS = Object.keys(CARDS);
 
 // ───────────────────────── Враги ─────────────────────────
 export const ENEMIES = {
-  grunt:   { name: 'Гоблин',    icon: '👺', color: '#7bd88f', hp: 30,  speed: 40, reward: 1,   size: 11 },
-  runner:  { name: 'Бегун',     icon: '🐺', color: '#fbbf24', hp: 18,  speed: 72, reward: 1,   size: 10 },
-  swarm:   { name: 'Крыса',     icon: '🐀', color: '#a8a29e', hp: 9,   speed: 52, reward: 0.4, size: 8 },
-  brute:   { name: 'Громила',   icon: '🐗', color: '#f87171', hp: 130, speed: 28, reward: 3,   size: 14 },
-  knight:  { name: 'Рыцарь',    icon: '🛡️', color: '#93c5fd', hp: 75,  speed: 34, reward: 2,   size: 12, armor: 0.55 },
-  wraith:  { name: 'Призрак',   icon: '👻', color: '#c4b5fd', hp: 60,  speed: 42, reward: 2,   size: 12, mres: 0.55 },
-  shaman:  { name: 'Шаман',     icon: '🧙', color: '#86efac', hp: 60,  speed: 33, reward: 3,   size: 12, heal: true },
-  colossus:{ name: 'Колосс',    icon: '👹', color: '#fb7185', hp: 650, speed: 22, reward: 25,  size: 20, boss: true, armor: 0.3, stunRes: 0.7, slowRes: 0.5 },
-  lich:    { name: 'Лич',       icon: '💀', color: '#a78bfa', hp: 520, speed: 28, reward: 25,  size: 19, boss: true, mres: 0.4, stunRes: 0.7, slowRes: 0.8 },
-  dragon:  { name: 'Дракон',    icon: '🐉', color: '#fbbf24', hp: 800, speed: 24, reward: 30,  size: 22, boss: true, armor: 0.2, mres: 0.2, stunRes: 0.85, slowRes: 0.6 },
+  grunt:   { name: 'Гоблин',    color: '#7bd88f', hp: 30,  speed: 40, reward: 1,   size: 11 },
+  runner:  { name: 'Бегун',     color: '#fbbf24', hp: 18,  speed: 72, reward: 1,   size: 10 },
+  swarm:   { name: 'Крыса',     color: '#a8a29e', hp: 9,   speed: 52, reward: 0.4, size: 8 },
+  brute:   { name: 'Громила',   color: '#f87171', hp: 130, speed: 28, reward: 3,   size: 14 },
+  knight:  { name: 'Рыцарь',    color: '#93c5fd', hp: 75,  speed: 34, reward: 2,   size: 12, armor: 0.55 },
+  wraith:  { name: 'Призрак',   color: '#c4b5fd', hp: 60,  speed: 42, reward: 2,   size: 12, mres: 0.55 },
+  shaman:  { name: 'Шаман',     color: '#86efac', hp: 60,  speed: 33, reward: 3,   size: 12, heal: true },
+  colossus:{ name: 'Колосс',    color: '#fb7185', hp: 650, speed: 22, reward: 25,  size: 20, boss: true, armor: 0.3, stunRes: 0.7, slowRes: 0.5 },
+  lich:    { name: 'Лич',       color: '#a78bfa', hp: 520, speed: 28, reward: 25,  size: 19, boss: true, mres: 0.4, stunRes: 0.7, slowRes: 0.8 },
+  dragon:  { name: 'Дракон',    color: '#fbbf24', hp: 800, speed: 24, reward: 30,  size: 22, boss: true, armor: 0.2, mres: 0.2, stunRes: 0.85, slowRes: 0.6 },
 };
 export const ENEMY_IDS = Object.keys(ENEMIES);
 
@@ -254,15 +254,15 @@ function classic(n) {
 }
 
 export const SCENARIOS = {
-  classic: { name: 'Классика', icon: '⚔️', desc: 'Разные враги, босс каждые 10 волн.', waves: classic },
-  swarm:   { name: 'Орда', icon: '🐀', desc: 'Огромные толпы слабых врагов. Берите область!',
+  classic: { name: 'Классика', desc: 'Разные враги, босс каждые 10 волн.', waves: classic },
+  swarm:   { name: 'Орда', desc: 'Огромные толпы слабых врагов. Берите область!',
     waves: n => [{ type: 'swarm', n: 18 + n * 2, gap: 0.22 }, { type: 'grunt', n: 6 + n, gap: 0.5, delay: 3 }] },
-  armored: { name: 'Броня', icon: '🛡️', desc: 'Рыцари с 55% защитой от физики. Нужна магия и яд.',
+  armored: { name: 'Броня', desc: 'Рыцари с 55% защитой от физики. Нужна магия и яд.',
     waves: n => [{ type: 'knight', n: 6 + Math.floor(n * 0.7), gap: 0.8 }, { type: 'brute', n: 2 + Math.floor(n / 4), gap: 1.5, delay: 2 }] },
-  spectral:{ name: 'Призраки', icon: '👻', desc: 'Призраки с 55% защитой от магии. Нужна физика и яд.',
+  spectral:{ name: 'Призраки', desc: 'Призраки с 55% защитой от магии. Нужна физика и яд.',
     waves: n => [{ type: 'wraith', n: 6 + Math.floor(n * 0.7), gap: 0.8 }, { type: 'shaman', n: 1 + Math.floor(n / 5), gap: 2, delay: 2 }] },
-  bosses:  { name: 'Рейд боссов', icon: '👹', desc: 'Каждую волну — босс. HP боссов снижено.',
+  bosses:  { name: 'Рейд боссов', desc: 'Каждую волну — босс. HP боссов снижено.',
     waves: n => [{ type: BOSSES[n % 3], n: 1, gap: 0, delay: 1, hp: 0.55 }, { type: 'grunt', n: 6, gap: 0.8, delay: 4 }] },
-  custom:  { name: 'Свой', icon: '🧪', desc: 'Один выбранный враг, заданное количество каждую волну.',
+  custom:  { name: 'Свой', desc: 'Один выбранный враг, заданное количество каждую волну.',
     waves: (n, c) => [{ type: c?.type || 'grunt', n: c?.count || 10, gap: 0.5 }] },
 };

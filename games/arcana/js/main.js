@@ -1,6 +1,10 @@
 import { CARDS, CARD_IDS, ENEMIES, ENEMY_IDS, SCENARIOS, BAL, rankMul, levelMul, RANK_COLORS, CELLS } from './data.js';
 import { Game, F, cellAt, fmt } from './engine.js';
 import { Renderer } from './render.js';
+import { img, GLYPH, preload } from './art.js';
+
+const artReady = preload();
+const SC_ART = { classic: ['enemy', 'grunt'], swarm: ['enemy', 'swarm'], armored: ['enemy', 'knight'], spectral: ['enemy', 'wraith'], bosses: ['enemy', 'colossus'], custom: ['card', 'alchemist'] };
 
 const $ = (s, r = document) => r.querySelector(s);
 const DECK_SIZE = 5;
@@ -41,24 +45,24 @@ function renderMenu() {
   const inDeck = S.deck.includes(detailId);
   const slots = Array.from({ length: DECK_SIZE }, (_, i) => {
     const id = S.deck[i];
-    return id ? `<button class="slot f" data-slot="${i}" style="--c:${CARDS[id].color}"><i>${CARDS[id].icon}</i><b>${CARDS[id].name}</b></button>`
+    return id ? `<button class="slot f cbg" data-slot="${i}" style="--c:${CARDS[id].color}"><i>${img('card', id)}</i><b>${CARDS[id].name}</b></button>`
               : `<div class="slot">+</div>`;
   }).join('');
   const tiles = CARD_IDS.map(id => {
     const k = CARDS[id];
-    return `<button class="tile ${S.deck.includes(id) ? 'on' : ''} ${id === detailId ? 'sel' : ''}" data-card="${id}" style="--c:${k.color}"><i>${k.icon}</i><b>${k.name}</b><small>${k.role}</small></button>`;
+    return `<button class="tile ${S.deck.includes(id) ? 'on' : ''} ${id === detailId ? 'sel' : ''}" data-card="${id}" style="--c:${k.color}"><i>${img('card', id)}</i><b>${k.name}</b><small>${k.role}</small></button>`;
   }).join('');
   const ready = S.deck.length === DECK_SIZE;
   m.innerHTML = `
     <div class="logo">ARCANA</div>
     <div class="tag">собери колоду · сливай башни · держи оборону</div>
     <section class="panel">
-      <h3>Моя колода <span>${S.deck.length}/${DECK_SIZE}</span><span class="acts"><button class="mini" id="rnd">🎲 Случайная</button><button class="mini" id="clr">Очистить</button></span></h3>
+      <h3>Моя колода <span>${S.deck.length}/${DECK_SIZE}</span><span class="acts"><button class="mini" id="rnd">${GLYPH.dice}Случайная</button><button class="mini" id="clr">Очистить</button></span></h3>
       <div class="slots">${slots}</div>
     </section>
     <section class="panel">
       <div class="detail">
-        <div class="big" style="--c:${c.color}">${c.icon}</div>
+        <div class="big cbg" style="--c:${c.color}">${img('card', detailId)}</div>
         <div><h4>${c.name}</h4><div class="role">${c.role} · ${TYPE_LABEL[c.type]}</div></div>
       </div>
       <p style="margin:10px 0 6px;font-size:13px;color:var(--dim);line-height:1.4">${c.desc}</p>
@@ -68,9 +72,9 @@ function renderMenu() {
     </section>
     <section class="panel"><h3>Все карты <span>${CARD_IDS.length}</span></h3><div class="catalog">${tiles}</div></section>
     <div class="menubar">
-      <button id="bSetup">⚙ Противники</button>
-      <button id="bSand" ${S.deck.length ? '' : 'disabled'}>🧪 Песочница</button>
-      <button id="bPlay" class="primary" ${ready ? '' : 'disabled'}>⚔ В бой</button>
+      <button id="bSetup">${GLYPH.gear}Противники</button>
+      <button id="bSand" ${S.deck.length ? '' : 'disabled'}>${GLYPH.flask}Песочница</button>
+      <button id="bPlay" class="primary" ${ready ? '' : 'disabled'}>${GLYPH.swords}В бой</button>
     </div>`;
   const keep = m.scrollTop;
   m.scrollTop = keep;
@@ -102,11 +106,11 @@ function openSetup() {
   const chips = (arr, cur, key) => arr.map(v => `<button class="chip ${v === cur ? 'on' : ''}" data-k="${key}" data-v="${v}">×${v}</button>`).join('');
   const stepper = (key, val, steps) => `<div class="stepper">${steps.map(s => s < 0 ? `<button data-step="${key}" data-d="${s}">${s}</button>` : '').join('')}<output>${val}</output>${steps.map(s => s > 0 ? `<button data-step="${key}" data-d="${s}">+${s}</button>` : '').join('')}</div>`;
   md.innerHTML = `<div class="sheet">
-    <h2>⚙ Настройка противников</h2>
+    <h2>${GLYPH.gear}Настройка противников</h2>
     <h5>Сценарий</h5>
-    <div class="sc">${Object.entries(SCENARIOS).map(([id, s]) => `<button class="${S.scenario === id ? 'on' : ''}" data-sc="${id}"><b>${s.icon} ${s.name}</b><small>${s.desc}</small></button>`).join('')}</div>
+    <div class="sc">${Object.entries(SCENARIOS).map(([id, s]) => `<button class="${S.scenario === id ? 'on' : ''}" data-sc="${id}"><b>${img(...SC_ART[id], 'ic sm')} ${s.name}</b><small>${s.desc}</small></button>`).join('')}</div>
     ${S.scenario === 'custom' ? `<h5>Враг в «Своём» сценарии</h5>
-      <div class="chips">${ENEMY_IDS.map(id => `<button class="chip ${S.custom.type === id ? 'on' : ''}" data-en="${id}">${ENEMIES[id].icon} ${ENEMIES[id].name}</button>`).join('')}</div>
+      <div class="chips">${ENEMY_IDS.map(id => `<button class="chip ${S.custom.type === id ? 'on' : ''}" data-en="${id}">${img('enemy', id, 'ic sm')} ${ENEMIES[id].name}</button>`).join('')}</div>
       <h5>Врагов за волну</h5>${stepper('count', S.custom.count, [-5, -1, 1, 5])}` : ''}
     <h5>Здоровье врагов</h5><div class="chips">${chips(HP_OPTS, S.hpMul, 'hpMul')}</div>
     <h5>Скорость врагов</h5><div class="chips">${chips(SPEED_OPTS, S.speedMul, 'speedMul')}</div>
@@ -148,8 +152,8 @@ function startBattle(sandbox) {
   speed = 1; paused = false; drag = null; selected = -1; hint = true;
   showScreen('battle');
   $('#tools').classList.toggle('hidden', !sandbox);
-  $('#deckbar').innerHTML = S.deck.map(id => `<span style="--c:${CARDS[id].color}">${CARDS[id].icon}</span>`).join('');
-  $('#bSpeed').textContent = '×1'; $('#bPause').textContent = '⏸';
+  $('#deckbar').innerHTML = S.deck.map(id => `<span class="cbg" style="--c:${CARDS[id].color}">${img('card', id)}</span>`).join('');
+  $('#bSpeed').textContent = '×1'; $('#bPause').innerHTML = GLYPH.pause;
   if (sandbox) buildTools();
   setInfo();
   R.resize();
@@ -175,14 +179,15 @@ function frame(ts) {
 
 let hc = {};
 function setText(id, v) { if (hc[id] !== v) { hc[id] = v; $('#' + id).textContent = v; } }
+function setHTML(id, v) { if (hc[id] !== v) { hc[id] = v; $('#' + id).innerHTML = v; } }
 function hud() {
-  setText('hLives', G.sandbox ? '∞' : '❤ ' + Math.max(0, G.lives));
+  setHTML('hLives', img('ui', 'heart', 'ic xs') + (G.sandbox ? '∞' : Math.max(0, G.lives)));
   setText('hWave', (G.sandbox && !G.autoWaves ? 'Песочница · ' : '') + 'Волна ' + Math.max(1, G.wave));
   const p = G.autoWaves ? Math.max(0, Math.min(1, 1 - (G.nextWaveAt - G.time) / BAL.waveGap)) : 0;
   const w = (p * 100).toFixed(0) + '%'; if (hc.bar !== w) { hc.bar = w; $('#hBar').style.width = w; }
   const cost = G.summonCost();
-  setText('sCost', G.infMana ? '∞' : '💧 ' + cost);
-  setText('hMana', '💧 ' + (G.infMana ? '∞' : Math.floor(G.mana)));
+  setHTML('sCost', img('ui', 'drop', 'ic xs') + (G.infMana ? '∞' : cost));
+  setHTML('hMana', img('ui', 'drop', 'ic xs') + (G.infMana ? '∞' : Math.floor(G.mana)));
   const dis = !G.canSummon(); if ($('#summon').disabled !== dis) $('#summon').disabled = dis;
   while (G.msgs.length) banner(G.msgs.shift());
   if (selected >= 0 && !G.grid[selected]) { selected = -1; setInfo(); }
@@ -199,13 +204,13 @@ function setInfo() {
   const el = $('#infobar');
   const t = selected >= 0 ? G.grid[selected] : null;
   if (!t) {
-    el.innerHTML = hint ? `<span>👆 Жми <b>ПРИЗВАТЬ</b>, затем <b>перетаскивай</b> одинаковые башни одного ранга друг на друга — они сольются в более сильную случайную карту из колоды.</span>`
+    el.innerHTML = hint ? `<span>Жми <b>ПРИЗВАТЬ</b>, затем <b>перетаскивай</b> одинаковые башни одного ранга друг на друга — они сольются в более сильную случайную карту из колоды.</span>`
       : `<span>Тапни по башне, чтобы увидеть её характеристики.</span>`;
     return;
   }
   const c = CARDS[t.card], s = G.stat(t);
   const val = c.support ? c.facts(t.rank).join(' · ') : `урон <b>${fmt(s.dmg)}</b> · ${(1 / s.rate).toFixed(2)} выстр/с · DPS <b>${fmt(s.dmg / s.rate)}</b>`;
-  el.innerHTML = `<span style="font-size:26px">${c.icon}</span><span><b>${c.name}</b> · ранг ${t.rank}<br>${val}</span><button class="rm" id="iRm">Убрать</button>`;
+  el.innerHTML = `<span class="iic cbg" style="--c:${c.color}">${img('card', t.card)}</span><span><b>${c.name}</b> · ранг ${t.rank}<br>${val}</span><button class="rm" id="iRm">Убрать</button>`;
 }
 $('#infobar').addEventListener('click', e => { if (e.target.id === 'iRm' && selected >= 0) { G.remove(selected); selected = -1; setInfo(); } });
 
@@ -248,7 +253,7 @@ $('#summon').addEventListener('click', () => {
   if (i >= 0) { navigator.vibrate?.(8); }
 });
 $('#bSpeed').addEventListener('click', () => { speed = speed === 1 ? 2 : speed === 2 ? 3 : 1; $('#bSpeed').textContent = '×' + speed; });
-$('#bPause').addEventListener('click', () => { paused = !paused; $('#bPause').textContent = paused ? '▶' : '⏸'; });
+$('#bPause').addEventListener('click', () => { paused = !paused; $('#bPause').innerHTML = paused ? GLYPH.play : GLYPH.pause; });
 $('#bExit').addEventListener('click', () => { if (confirm('Выйти в меню?')) exitBattle(); });
 
 function showResult() {
@@ -264,10 +269,10 @@ function buildTools() {
   const T = toolState;
   const hpOpts = [1, 5, 25, 100, 500];
   $('#tools').innerHTML = `
-    <div class="row"><span>Враг</span><div class="chips scroll">${ENEMY_IDS.map(id => `<button class="chip ${T.enemy === id ? 'on' : ''}" data-e="${id}">${ENEMIES[id].icon} ${ENEMIES[id].name}</button>`).join('')}</div></div>
+    <div class="row"><span>Враг</span><div class="chips scroll">${ENEMY_IDS.map(id => `<button class="chip ${T.enemy === id ? 'on' : ''}" data-e="${id}">${img('enemy', id, 'ic sm')} ${ENEMIES[id].name}</button>`).join('')}</div></div>
     <div class="row"><span>HP</span><div class="chips">${hpOpts.map(v => `<button class="chip ${T.hp === v ? 'on' : ''}" data-hp="${v}">×${v}</button>`).join('')}</div></div>
     <div class="row"><span></span><button class="tbtn" data-a="spawn">Спавн ×1</button><button class="tbtn" data-a="spawn5">×5</button><button class="tbtn" data-a="wave">След. волна</button></div>
-    <div class="row"><span>Карта</span><div class="chips scroll">${CARD_IDS.map(id => `<button class="chip ${T.card === id ? 'on' : ''}" data-c="${id}">${CARDS[id].icon} ${CARDS[id].name}</button>`).join('')}</div></div>
+    <div class="row"><span>Карта</span><div class="chips scroll">${CARD_IDS.map(id => `<button class="chip ${T.card === id ? 'on' : ''}" data-c="${id}">${img('card', id, 'ic sm')} ${CARDS[id].name}</button>`).join('')}</div></div>
     <div class="row"><span>Ранг</span><div class="chips">${[1, 2, 3, 4, 5, 6, 7].map(r => `<button class="chip ${T.rank === r ? 'on' : ''}" data-r="${r}">${r}</button>`).join('')}</div><button class="tbtn" data-a="place" style="margin-left:auto">Поставить</button></div>
     <div class="row"><span></span>
       <button class="tbtn ${G.infMana ? 'on' : ''}" data-a="inf">∞ мана</button>
@@ -300,3 +305,5 @@ window.__arcana = { get game() { return G; }, S };
 
 showScreen('menu');
 renderMenu();
+$('#bPause').innerHTML = GLYPH.pause; $('#bExit').innerHTML = GLYPH.close;
+artReady.then(() => { if (G) R.resize(); });

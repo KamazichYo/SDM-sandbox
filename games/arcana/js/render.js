@@ -1,7 +1,6 @@
 import { F, PATH_PTS, PATH_LEN, pathPos, cellCenter } from './engine.js';
 import { CARDS, COLS, ROWS, CELLS, RANK_COLORS } from './data.js';
-
-const EMOJI = '"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';
+import { get as art } from './art.js';
 
 function rr(c, x, y, w, h, r) {
   c.beginPath();
@@ -80,7 +79,7 @@ export class Renderer {
     rg = c.createRadialGradient(ex, ey, 2, ex, ey, 20);
     rg.addColorStop(0, '#fecaca'); rg.addColorStop(0.4, 'rgba(244,63,94,.8)'); rg.addColorStop(1, 'rgba(244,63,94,0)');
     c.fillStyle = rg; c.beginPath(); c.arc(ex, ey, 20, 0, 7); c.fill();
-    c.font = `12px ${EMOJI}`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('❤️', ex, ey + 1);
+    const hi = art('ui', 'heart'); if (hi) c.drawImage(hi, ex - 8, ey - 8, 16, 16);
   }
 
   draw(g, ui) {
@@ -181,17 +180,23 @@ export class Renderer {
       c.strokeStyle = card.color; c.globalAlpha = alpha * (0.10 + 0.12 * p); c.lineWidth = 2; c.beginPath(); c.arc(0, 0, 40 + 5 * p, 0, 7); c.stroke(); c.globalAlpha = alpha;
     }
     // тень
-    c.fillStyle = 'rgba(0,0,0,.35)'; rr(c, -26, -22, 52, 52, 13); c.fill();
-    // плитка
+    c.fillStyle = 'rgba(0,0,0,.4)'; rr(c, -26, -22, 52, 52, 13); c.fill();
+    // тёмная плитка с цветным свечением
     const g = c.createLinearGradient(0, -26, 0, 26);
-    g.addColorStop(0, mix(card.color, 'w', 0.35)); g.addColorStop(0.5, card.color); g.addColorStop(1, mix(card.color, 'k', 0.55));
+    g.addColorStop(0, mix(card.color, 'k', 0.45)); g.addColorStop(1, mix(card.color, 'k', 0.8));
     rr(c, -26, -26, 52, 52, 13); c.fillStyle = g; c.fill();
-    c.strokeStyle = RANK_COLORS[t.rank - 1]; c.lineWidth = t.rank > 1 ? 2.5 : 1.2; c.stroke();
-    // блик
-    rr(c, -23, -24, 46, 20, 10); c.fillStyle = 'rgba(255,255,255,.14)'; c.fill();
+    c.save(); rr(c, -26, -26, 52, 52, 13); c.clip();
+    const glow = c.createRadialGradient(0, -3, 2, 0, -3, 30);
+    glow.addColorStop(0, card.color + 'aa'); glow.addColorStop(1, card.color + '00');
+    c.fillStyle = glow; c.fillRect(-26, -26, 52, 52);
+    c.fillStyle = 'rgba(255,255,255,.10)'; c.fillRect(-26, -26, 52, 14);
+    c.restore();
+    rr(c, -26, -26, 52, 52, 13);
+    c.strokeStyle = t.rank > 1 ? RANK_COLORS[t.rank - 1] : card.color; c.globalAlpha = alpha * (t.rank > 1 ? 1 : 0.8);
+    c.lineWidth = t.rank > 1 ? 2.6 : 1.6; c.stroke(); c.globalAlpha = alpha;
     // иконка
-    c.font = `28px ${EMOJI}`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = '#fff';
-    c.fillText(card.icon, 0, -3);
+    const im = art('card', t.card);
+    if (im) c.drawImage(im, -19, -23, 38, 38);
     // ранг
     if (t.rank >= 7) { c.font = '800 11px system-ui,sans-serif'; c.fillStyle = '#fff3a0'; c.strokeStyle = 'rgba(0,0,0,.6)'; c.lineWidth = 3; c.strokeText('★ MAX ★', 0, 18); c.fillText('★ MAX ★', 0, 18); }
     else {
@@ -216,13 +221,19 @@ export class Renderer {
     // статусы под спрайтом
     if (e.slow.t > 0) { c.strokeStyle = '#67e8f9'; c.lineWidth = 1.5; c.beginPath(); c.arc(0, 0, s * 1.0, 0, 7); c.stroke(); }
     if (e.vuln && e.vuln.t > 0) { c.strokeStyle = '#c084fc'; c.lineWidth = 1.5; c.setLineDash([3, 3]); c.beginPath(); c.arc(0, 0, s * 1.15, T * 2, T * 2 + 7); c.stroke(); c.setLineDash([]); }
-    c.font = `${Math.round(s * 1.7)}px ${EMOJI}`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = '#fff';
-    if (e.flash > 0) c.globalAlpha = 0.6;
-    c.fillText(d.icon, 0, 1);
+    const im = art('enemy', e.type), sz = s * 2.5;
+    if (e.flash > 0) c.globalAlpha = 0.55;
+    if (im) c.drawImage(im, -sz / 2, -sz / 2 - 1, sz, sz);
     c.globalAlpha = 1;
-    if (e.burn) { c.font = `${Math.round(s * 0.9)}px ${EMOJI}`; c.fillText('🔥', s * 0.55, -s * 0.5); }
-    if (e.poison.stacks > 0) { c.fillStyle = '#a3e635'; for (let i = 0; i < Math.min(5, e.poison.stacks); i++) { c.beginPath(); c.arc(-s * 0.7 + i * 3.4, s * 0.95, 1.4, 0, 7); c.fill(); } }
-    if (e.stun > 0) { c.font = `${Math.round(s * 0.9)}px ${EMOJI}`; c.fillText('💫', 0, -s * 1.15); }
+    if (e.burn) { const fl = art('card', 'pyro'); if (fl) c.drawImage(fl, s * 0.35, -s * 1.05, s * 0.9, s * 0.9); }
+    if (e.poison.stacks > 0) { c.fillStyle = '#a3e635'; for (let i = 0; i < Math.min(5, e.poison.stacks); i++) { c.beginPath(); c.arc(-s * 0.7 + i * 3.4, s * 1.0, 1.4, 0, 7); c.fill(); } }
+    if (e.stun > 0) {
+      c.fillStyle = '#fde047';
+      for (let i = 0; i < 3; i++) {
+        const a = T * 6 + i * 2.094, x = Math.cos(a) * s * 0.7, y = -s * 1.15 + Math.sin(a) * 2.2;
+        c.beginPath(); c.moveTo(x, y - 2.6); c.lineTo(x + 0.9, y - 0.9); c.lineTo(x + 2.6, y); c.lineTo(x + 0.9, y + 0.9); c.lineTo(x, y + 2.6); c.lineTo(x - 0.9, y + 0.9); c.lineTo(x - 2.6, y); c.lineTo(x - 0.9, y - 0.9); c.closePath(); c.fill();
+      }
+    }
     // полоска HP
     if (e.hp < e.maxhp || d.boss) {
       const w = s * 2.2, h = d.boss ? 4 : 3, y = -s - 6, p = Math.max(0, e.hp / e.maxhp);
