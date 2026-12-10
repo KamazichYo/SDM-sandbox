@@ -1,0 +1,10 @@
+{
+  "name": "Arcana",
+  "short_name": "Arcana",
+  "start_url": ".",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0a0e2b",
+  "theme_color": "#0a0e2b",
+  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}
