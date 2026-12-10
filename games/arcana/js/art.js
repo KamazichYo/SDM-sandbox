@@ -11,225 +11,263 @@ const Rg = (id, a, b, cx = .5, cy = .5, r = .5) =>
 const wrap = (defs, body) => `<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 64 64"><defs>${defs}</defs>${body}</svg>`;
 const shine = (d, o = .35) => `<path d="${d}" fill="#fff" opacity="${o}"/>`;
 
-// ───────────────────────── КАРТЫ ─────────────────────────
-export const CARD_ART = {
-  archer: wrap(L('w', '#d9985a', '#7a4a21') + L('h', '#f8fafc', '#94a3b8') + L('f', '#bbf7d0', '#16a34a'), `
-    <path d="M24 5 C-2 22 -2 42 24 59" fill="none" stroke="${O}" stroke-width="8.5" stroke-linecap="round"/>
-    <path d="M24 5 C-2 22 -2 42 24 59" fill="none" stroke="url(#w)" stroke-width="5.2" stroke-linecap="round"/>
-    <path d="M24 5 V59" stroke="#e2e8f0" stroke-width="1.3" opacity=".85"/>
-    <path d="M9 56 L50 14" stroke="${O}" stroke-width="6" stroke-linecap="round"/>
-    <path d="M9 56 L50 14" stroke="#f3e3bd" stroke-width="3.2" stroke-linecap="round"/>
-    <path d="M60 4 L47 8.5 L55.5 17 Z" fill="url(#h)" ${ST}/>
-    <path d="M9 56 L5 46 L15 51 Z" fill="url(#f)" ${ST}/>
-    <path d="M9 56 L19 60 L15 51 Z" fill="url(#f)" ${ST}/>
-    <path d="M15 51 L11 41 L21 46 Z" fill="url(#f)" ${ST}/>`),
-
-  pyro: wrap(L('o', '#fb923c', '#dc2626') + L('i', '#fef08a', '#fb923c'), `
-    <path d="M32 3 C37 15 53 21 53 40 C53 52 44 60 32 60 C20 60 11 52 11 40 C11 30 18 25 21 15 C26 21 28 24 30 27 C32 19 29 11 32 3Z" fill="url(#o)" ${ST}/>
-    <path d="M32 27 C36 34 44 37 44 46 C44 53 39 57 32 57 C25 57 20 53 20 46 C20 39 28 35 32 27Z" fill="url(#i)" stroke="#9a3412" stroke-width="1.2"/>
-    <path d="M32 42 C34 46 37 47 37 51 C37 54 35 55 32 55 C29 55 27 54 27 51 C27 47 30 46 32 42Z" fill="#fff7c2"/>
-    ${shine('M18 38 C17 30 21 27 23 22 C22 30 22 34 18 38Z', .4)}`),
-
-  frost: wrap(L('c', '#ecfeff', '#22d3ee') + Rg('g', '#a5f3fc', '#0891b2', .4, .35, .8), `
-    ${[0, 60, 120, 180, 240, 300].map(a => `<g transform="rotate(${a} 32 32)"><path d="M32 32 V6 M32 17 L24.5 9.5 M32 17 L39.5 9.5 M32 26 L26 20 M32 26 L38 20" fill="none" stroke="${O}" stroke-width="6.2" stroke-linecap="round" stroke-linejoin="round"/></g>`).join('')}
-    ${[0, 60, 120, 180, 240, 300].map(a => `<g transform="rotate(${a} 32 32)"><path d="M32 32 V6 M32 17 L24.5 9.5 M32 17 L39.5 9.5 M32 26 L26 20 M32 26 L38 20" fill="none" stroke="url(#c)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g>`).join('')}
-    <polygon points="32,22 41,27 41,37 32,42 23,37 23,27" fill="url(#g)" ${ST}/>
-    <polygon points="32,25 38,28.5 38,35.5 32,39 26,35.5 26,28.5" fill="#fff" opacity=".35"/>`),
-
-  poison: wrap(L('b', '#bef264', '#4d7c0f') + L('bl', '#fef9c3', '#a3e635'), `
-    <path d="M16 57 C2 53 8 41 24 41 C46 41 52 30 38 25 C30 22 28 16 33 12" fill="none" stroke="${O}" stroke-width="13" stroke-linecap="round"/>
-    <path d="M16 57 C2 53 8 41 24 41 C46 41 52 30 38 25 C30 22 28 16 33 12" fill="none" stroke="url(#b)" stroke-width="9" stroke-linecap="round"/>
-    <path d="M16 57 C2 53 8 41 24 41 C46 41 52 30 38 25 C30 22 28 16 33 12" fill="none" stroke="url(#bl)" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="1 6" opacity=".9"/>
-    <path d="M28 14 C26 5 42 3 44 10 C46 16 36 21 30 19Z" fill="url(#b)" ${ST}/>
-    <ellipse cx="36" cy="10.5" rx="2.6" ry="2.2" fill="#fde047" stroke="${O}" stroke-width="1.2"/><rect x="35.4" y="8.8" width="1.4" height="3.4" rx=".6" fill="${O}"/>
-    <path d="M44 11 L52 9.5 M50 10 L54 6.5 M50 10 L54 13" stroke="#ef4444" stroke-width="1.6" stroke-linecap="round" fill="none"/>`),
-
-  bomber: wrap(Rg('bo', '#6b7280', '#111827', .35, .3, .8) + L('cp', '#fcd34d', '#b45309'), `
-    <circle cx="29" cy="40" r="20" fill="url(#bo)" ${ST}/>
-    <ellipse cx="22" cy="32" rx="6" ry="3.6" transform="rotate(-35 22 32)" fill="#fff" opacity=".35"/>
-    <rect x="22" y="14" width="14" height="9" rx="2.5" fill="url(#cp)" ${ST}/>
-    <path d="M35 15 C41 6 47 9 50 5" fill="none" stroke="${O}" stroke-width="4.4" stroke-linecap="round"/>
-    <path d="M35 15 C41 6 47 9 50 5" fill="none" stroke="#d6b88a" stroke-width="2" stroke-linecap="round" stroke-dasharray="3 2"/>
-    <path d="M54 1 L55.5 6 L60.5 7 L55.5 8.5 L54 13.5 L52.5 8.5 L47.5 7 L52.5 6Z" fill="#fde047" stroke="#f97316" stroke-width="1.2" stroke-linejoin="round"/>`),
-
-  thunder: wrap(L('t', '#fff7a8', '#f59e0b') + Rg('gl', 'rgba(253,224,71,.55)', 'rgba(253,224,71,0)'), `
-    <circle cx="32" cy="32" r="28" fill="url(#gl)"/>
-    <polygon points="38,2 12,36 27,36 22,62 52,24 35,24" fill="url(#t)" ${ST}/>
-    <polygon points="36,8 20,32 31,32 28,50 43,28 31,28" fill="#fff" opacity=".4"/>`),
-
-  sniper: wrap(L('r', '#f5e8ff', '#c084fc'), `
-    <circle cx="32" cy="32" r="19" fill="none" stroke="${O}" stroke-width="7" />
-    <circle cx="32" cy="32" r="19" fill="none" stroke="url(#r)" stroke-width="3.4"/>
-    <path d="M32 3 V19 M32 45 V61 M3 32 H19 M45 32 H61" stroke="${O}" stroke-width="6" stroke-linecap="round"/>
-    <path d="M32 3 V19 M32 45 V61 M3 32 H19 M45 32 H61" stroke="url(#r)" stroke-width="2.8" stroke-linecap="round"/>
-    <circle cx="32" cy="32" r="9" fill="none" stroke="#c084fc" stroke-width="1.4" stroke-dasharray="3 3"/>
-    <circle cx="32" cy="32" r="4.6" fill="#f43f5e" ${ST}/><circle cx="30.6" cy="30.6" r="1.4" fill="#fff" opacity=".8"/>`),
-
-  gunner: wrap(L('br', '#fde68a', '#b45309') + L('tp', '#fdba74', '#9a3412') + L('sb', '#cbd5e1', '#475569'), (() => {
-    const bullet = (x, y) => `
-      <rect x="${x}" y="${y}" width="12" height="26" rx="2" fill="url(#br)" ${ST}/>
-      <path d="M${x} ${y} C${x} ${y - 9} ${x + 6} ${y - 15} ${x + 6} ${y - 15} C${x + 6} ${y - 15} ${x + 12} ${y - 9} ${x + 12} ${y}Z" fill="url(#tp)" ${ST}/>
-      <rect x="${x}" y="${y + 21}" width="12" height="5" rx="1.5" fill="url(#sb)" ${ST}/>
-      <rect x="${x + 2.2}" y="${y + 2}" width="2.2" height="16" rx="1" fill="#fff" opacity=".45"/>`;
-    return bullet(5, 28) + bullet(26, 22) + bullet(47, 28).replace(/x="47"/, 'x="47"');
-  })()),
-
-  bard: wrap(L('p', '#fbcfe8', '#ec4899') + Rg('pg', 'rgba(244,114,182,.5)', 'rgba(244,114,182,0)'), `
-    <circle cx="32" cy="34" r="28" fill="url(#pg)"/>
-    <path d="M25 46 V14 L50 8 V40" fill="none" stroke="${O}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
-    <path d="M25 46 V14 L50 8 V40" fill="none" stroke="url(#p)" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
-    <path d="M25 22 L50 16" stroke="url(#p)" stroke-width="5" /><path d="M25 22 L50 16" stroke="${O}" stroke-width="1" opacity=".5"/>
-    <ellipse cx="18" cy="48" rx="9" ry="6.5" transform="rotate(-20 18 48)" fill="url(#p)" ${ST}/>
-    <ellipse cx="43" cy="42" rx="9" ry="6.5" transform="rotate(-20 43 42)" fill="url(#p)" ${ST}/>
-    <path d="M52 52 l1.4 3.4 3.6 1.4 -3.6 1.4 -1.4 3.6 -1.4 -3.6 -3.6 -1.4 3.6 -1.4z" fill="#fff" opacity=".9"/>`),
-
-  banner: wrap(L('fl', '#fda4af', '#e11d48', 0, 0, 1, 1) + L('gd', '#fde68a', '#d97706') + L('pl', '#e2e8f0', '#64748b', 0, 0, 1, 0), `
-    <rect x="13" y="6" width="5.4" height="54" rx="2.7" fill="url(#pl)" ${ST}/>
-    <circle cx="15.7" cy="6" r="4.4" fill="url(#gd)" ${ST}/>
-    <path d="M18.4 10 C30 5 36 16 54 9 L54 38 C36 45 30 34 18.4 40Z" fill="url(#fl)" ${ST}/>
-    <path d="M36.5 17 l2.6 5.4 5.9 .8 -4.3 4.2 1 5.9 -5.2 -2.8 -5.2 2.8 1 -5.9 -4.3 -4.2 5.9 -.8z" fill="url(#gd)" stroke="#92400e" stroke-width="1.2" stroke-linejoin="round"/>
-    ${shine('M20 14 C28 11 32 17 40 14 L40 17 C32 20 28 14 20 17Z', .25)}`),
-
-  reaper: wrap(L('hd', '#c08a56', '#6b3d18', 0, 0, 1, 1) + L('bd', '#f1f5f9', '#94a3b8') + Rg('rg', 'rgba(232,121,249,.45)', 'rgba(232,121,249,0)'), `
-    <circle cx="32" cy="32" r="28" fill="url(#rg)"/>
-    <path d="M12 60 L40 12" stroke="${O}" stroke-width="7" stroke-linecap="round"/>
-    <path d="M12 60 L40 12" stroke="url(#hd)" stroke-width="4" stroke-linecap="round"/>
-    <path d="M38 12 C48 2 62 8 60 28 C56 18 50 16 44 18 C48 22 46 28 40 30 C44 26 42 20 36 18 Z" fill="url(#bd)" ${ST}/>
-    <path d="M42 11 C50 7 57 10 58 19" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".7"/>
-    <circle cx="40" cy="14" r="3" fill="#e879f9" ${ST}/>`),
-
-  joker: wrap(L('y', '#fde68a', '#f59e0b') + L('m', '#f9a8d4', '#db2777') + L('cy', '#a5f3fc', '#0891b2') + Rg('bg', '#fff7ad', '#d97706', .35, .3, .8), `
-    <path d="M12 50 C6 38 6 26 5 14 C16 18 24 26 30 36 Z" fill="url(#m)" ${ST}/>
-    <path d="M52 50 C58 38 58 26 59 14 C48 18 40 26 34 36 Z" fill="url(#cy)" ${ST}/>
-    <path d="M18 50 C18 34 26 20 32 8 C38 20 46 34 46 50 Z" fill="url(#y)" ${ST}/>
-    <path d="M10 46 Q32 56 54 46 L52 56 Q32 66 12 56 Z" fill="#7c3aed" ${ST}/>
-    <circle cx="32" cy="8" r="5" fill="url(#bg)" ${ST}/><circle cx="5" cy="14" r="4.6" fill="url(#bg)" ${ST}/><circle cx="59" cy="14" r="4.6" fill="url(#bg)" ${ST}/>
-    <path d="M26 30 l3 6 -6 0z M38 30 l3 6 -6 0z M32 40 l3 6 -6 0z" fill="#7c3aed" opacity=".7"/>`),
-
-  alchemist: wrap(L('li', '#67e8f9', '#0e7490') + L('gl', '#f0f9ff', '#bae6fd') + Rg('lg', 'rgba(56,189,248,.45)', 'rgba(56,189,248,0)'), `
-    <circle cx="32" cy="38" r="26" fill="url(#lg)"/>
-    <path d="M25 6 H39 V8 H36 V22 C50 28 56 38 52 48 C49 57 41 60 32 60 C23 60 15 57 12 48 C8 38 14 28 28 22 V8 H25Z" fill="url(#gl)" opacity=".92" ${ST}/>
-    <path d="M14 42 C20 38 26 46 32 42 C38 38 46 46 51 42 C52 56 44 60 32 60 C21 60 12 56 14 42Z" fill="url(#li)"/>
-    <path d="M25 6 H39 V8 H36 V22 C50 28 56 38 52 48 C49 57 41 60 32 60 C23 60 15 57 12 48 C8 38 14 28 28 22 V8 H25Z" fill="none" ${ST}/>
-    <circle cx="26" cy="48" r="3" fill="#fff" opacity=".8"/><circle cx="38" cy="52" r="2" fill="#fff" opacity=".8"/><circle cx="34" cy="14" r="2.2" fill="#67e8f9" ${ST}/><circle cx="31" cy="4" r="1.6" fill="#67e8f9" opacity=".8"/>
-    ${shine('M17 40 C18 34 21 31 25 29 C21 33 20 37 20 41Z', .55)}`),
-
-  chrono: wrap(L('sd', '#99f6e4', '#0d9488') + L('fr', '#fde68a', '#b45309') + L('gl', '#f0fdfa', '#99f6e4'), `
-    <path d="M17 10 H47 C47 26 40 29 36 32 C40 35 47 38 47 54 H17 C17 38 24 35 28 32 C24 29 17 26 17 10Z" fill="url(#gl)" opacity=".85" ${ST}/>
-    <path d="M20 12 H44 C43 21 38 24 34 27 L32 32 L30 27 C26 24 21 21 20 12Z" fill="url(#sd)"/>
-    <path d="M32 33 L38 52 H26Z" fill="url(#sd)"/><path d="M32 30 V42" stroke="#ccfbf1" stroke-width="1.4"/>
-    <path d="M17 10 H47 C47 26 40 29 36 32 C40 35 47 38 47 54 H17 C17 38 24 35 28 32 C24 29 17 26 17 10Z" fill="none" ${ST}/>
-    <rect x="11" y="5" width="42" height="7" rx="3" fill="url(#fr)" ${ST}/><rect x="11" y="52" width="42" height="7" rx="3" fill="url(#fr)" ${ST}/>
-    <path d="M54 22 l1.4 3.4 3.6 1.4 -3.6 1.4 -1.4 3.6 -1.4 -3.6 -3.6 -1.4 3.6 -1.4z" fill="#5eead4"/>`),
-
-  hexer: wrap(L('ey', '#faf5ff', '#c4b5fd') + Rg('ir', '#e9d5ff', '#6d28d9', .4, .35, .75) + Rg('hg', 'rgba(167,139,250,.5)', 'rgba(167,139,250,0)'), `
-    <circle cx="32" cy="32" r="29" fill="url(#hg)"/>
-    <path d="M3 32 Q32 5 61 32 Q32 59 3 32Z" fill="url(#ey)" ${ST}/>
-    <circle cx="32" cy="32" r="13" fill="url(#ir)" ${ST}/>
-    <ellipse cx="32" cy="32" rx="3.4" ry="10" fill="${O}"/>
-    <circle cx="27" cy="26" r="3" fill="#fff" opacity=".85"/>
-    <path d="M10 24 L5 18 M22 15 L19 8 M42 15 L45 8 M54 24 L59 18" stroke="#a78bfa" stroke-width="2.4" stroke-linecap="round"/>`),
+// ───────────────────────── ШАБЛОН ЧИБИ-ПЕРСОНАЖА ─────────────────────────
+// Герой: большая голова, маленькое тело. Слои (снизу вверх):
+// back → hairB → ноги → тело → chest → руки → hold → голова → лицо → lower → hairF → hat → front
+const faceSvg = o => {
+  const ey = o.eyeY || 26.5, c = o.eye || O;
+  let s = '';
+  if (o.glow) {
+    s += `<ellipse cx="26.2" cy="${ey}" rx="3.2" ry="3.6" fill="${o.glow}" opacity=".35"/><ellipse cx="37.8" cy="${ey}" rx="3.2" ry="3.6" fill="${o.glow}" opacity=".35"/>`;
+    s += `<ellipse cx="26.2" cy="${ey}" rx="2.2" ry="2.8" fill="${o.glow}"/><ellipse cx="37.8" cy="${ey}" rx="2.2" ry="2.8" fill="${o.glow}"/>`;
+  } else {
+    s += `<ellipse cx="26.2" cy="${ey}" rx="2.5" ry="3.3" fill="${c}"/><ellipse cx="37.8" cy="${ey}" rx="2.5" ry="3.3" fill="${c}"/>`;
+    s += `<circle cx="25.4" cy="${ey - 1.2}" r="1" fill="#fff"/><circle cx="37" cy="${ey - 1.2}" r="1" fill="#fff"/>`;
+  }
+  if (!o.noBlush) s += `<ellipse cx="21.4" cy="31.6" rx="2.8" ry="1.7" fill="#ff7a8a" opacity=".45"/><ellipse cx="42.6" cy="31.6" rx="2.8" ry="1.7" fill="#ff7a8a" opacity=".45"/>`;
+  if (o.angry) s += `<path d="M21.4 21.6 L29.4 24 M42.6 21.6 L34.6 24" stroke="${O}" stroke-width="2.2" stroke-linecap="round"/>`;
+  if (o.mouth === 'fangs') s += `<path d="M26 32 Q32 37 38 32 Q32 33.6 26 32Z" fill="#4a0f12" ${S(1.2)}/><path d="M28 32.6 l1.2 3 1.2-2.6 M36 32.6 l-1.2 3 -1.2-2.6" fill="#fff" ${S(.9)}/>`;
+  else if (o.mouth === 'open') s += `<ellipse cx="32" cy="33.6" rx="2.6" ry="2" fill="#5a1220" ${S(1.1)}/>`;
+  else if (o.mouth === 'none') s += '';
+  else s += `<path d="M29.3 32.4 Q32 34.8 34.7 32.4" fill="none" stroke="${O}" stroke-width="1.6" stroke-linecap="round"/>`;
+  return s;
 };
 
-// ───────────────────────── ВРАГИ ─────────────────────────
+function hero(o) {
+  const robe = !!o.robe;
+  const defs = L('bd', o.b1, o.b2) + L('sk', o.s1 || '#ffe3c2', o.s2 || '#ebab80') + (o.defs || '');
+  const boots = o.boots || '#5a3a22';
+  const bodyPath = robe ? 'M14 59 C13 46 20 36 32 36 C44 36 51 46 50 59 Q32 63.5 14 59Z' : 'M20.5 57 C18.5 46 22.5 37 32 37 C41.5 37 45.5 46 43.5 57 Q32 60.5 20.5 57Z';
+  const legs = robe ? '' : `<ellipse cx="26" cy="58.6" rx="6.2" ry="3.3" fill="${boots}" ${ST}/><ellipse cx="38" cy="58.6" rx="6.2" ry="3.3" fill="${boots}" ${ST}/>`;
+  const arms = `<ellipse cx="16.5" cy="46" rx="4.3" ry="6.4" transform="rotate(16 16.5 46)" fill="url(#bd)" ${ST}/><ellipse cx="47.5" cy="46" rx="4.3" ry="6.4" transform="rotate(-16 47.5 46)" fill="url(#bd)" ${ST}/>`;
+  const hands = `<circle cx="14.6" cy="51.6" r="3.3" fill="url(#sk)" ${ST}/><circle cx="49.4" cy="51.6" r="3.3" fill="url(#sk)" ${ST}/>`;
+  const head = o.head || `<circle cx="32" cy="26" r="14" fill="url(#sk)" ${ST}/>`;
+  const face = o.noFace ? '' : faceSvg(o);
+  return wrap(defs, `${o.back || ''}${o.hairB || ''}${legs}<path d="${bodyPath}" fill="url(#bd)" ${ST}/>${o.chest || ''}${arms}${o.noHands ? '' : hands}${o.hold || ''}${head}${face}${o.lower || ''}${o.hairF || ''}${o.hat || ''}${o.front || ''}`);
+}
+
+const wizHat = (c1, c2, band, tip = 1) => `
+  <path d="M21 17.5 C22 10 28 6 33 ${tip} C34 8 40 11 43 17.5Z" fill="${c1}" ${ST}/>
+  <ellipse cx="32" cy="17.6" rx="19" ry="5.2" fill="${c2}" ${ST}/>
+  <path d="M21.6 15.4 Q32 19.6 42.4 15.4" fill="none" stroke="${band}" stroke-width="3.2" stroke-linecap="round"/>`;
+const flame = (x, y, k = 1) => `<g transform="translate(${x} ${y}) scale(${k})"><path d="M0 -12 C3 -6 8 -4 8 2 C8 6 4 9 0 9 C-4 9 -8 6 -8 2 C-8 -2 -5 -4 -4 -8 C-2 -6 -1 -5 0 -3 C1 -6 -1 -8 0 -12Z" fill="#fb923c" ${S(1.8)}/><path d="M0 -3 C2 0 4 1 4 4 C4 6.5 2 8 0 8 C-2 8 -4 6.5 -4 4 C-4 1 -1 0 0 -3Z" fill="#fde047"/></g>`;
+
+// ───────────────────────── КАРТЫ-ГЕРОИ ─────────────────────────
+export const CARD_ART = {
+  archer: hero({
+    b1: '#5db85f', b2: '#2d7a3a', boots: '#5b3a1e',
+    back: `<g transform="rotate(16 47 32)"><rect x="43" y="23" width="9" height="22" rx="3" fill="#92602d" ${ST}/><path d="M45 23 V16 M48 23 V14 M51 23 V17" stroke="#f1f5f9" stroke-width="1.8"/><path d="M43.4 17 l1.6-3.4 1.6 3.4z M46.4 15 l1.6-3.4 1.6 3.4z" fill="#ef4444"/></g>`,
+    chest: `<path d="M20.5 49 Q32 53.6 43.5 49" stroke="#6b4423" stroke-width="3.4" fill="none" stroke-linecap="round"/>`,
+    hold: `<path d="M17 35 C3 41 3 57 17 63" fill="none" stroke="${O}" stroke-width="6" stroke-linecap="round"/><path d="M17 35 C3 41 3 57 17 63" fill="none" stroke="#c98a4b" stroke-width="3.2" stroke-linecap="round"/><path d="M17 35 V63" stroke="#f1f5f9" stroke-width="1.2"/>`,
+    hat: `<path d="M16.5 31 C13 13 24 8 32 8 C40 8 51 13 47.5 31 C45.5 23 40 19.5 32 19.5 C24 19.5 18.5 23 16.5 31Z" fill="#3f9d4c" ${ST}/><path d="M41 10 C47 3 54 6 57 2 C56 9 51 12 46 12Z" fill="#ef4444" ${ST}/>`,
+  }),
+
+  pyro: hero({
+    robe: true, b1: '#f0743d', b2: '#b3261e',
+    chest: `<path d="M32 37 V60" stroke="#fde047" stroke-width="2.4"/><path d="M16 56 Q32 61 48 56" fill="none" stroke="#fde047" stroke-width="2.6" stroke-linecap="round"/>`,
+    hold: `<path d="M54 63 V20" stroke="${O}" stroke-width="5" stroke-linecap="round"/><path d="M54 63 V20" stroke="#a16a3a" stroke-width="2.6" stroke-linecap="round"/>${flame(54, 13, 1.1)}<circle cx="49.4" cy="49" r="3.3" fill="url(#sk)" ${ST}/>`,
+    hat: wizHat('#e0431f', '#c2310f', '#fde047'),
+    hairF: `<path d="M18.5 24 C20 17 26 15 32 15 C38 15 44 17 45.5 24 C41 21 37 20.6 32 20.6 C27 20.6 23 21 18.5 24Z" fill="#7a2410" ${ST}/>`,
+  }),
+
+  frost: hero({
+    robe: true, b1: '#a6e8ff', b2: '#3b9ad6', s1: '#fff0e0', s2: '#f0bd9c',
+    hairB: `<path d="M16 26 C12 42 14 54 22 56 L42 56 C50 54 52 42 48 26 C46 14 38 12 32 12 C26 12 18 14 16 26Z" fill="#e8f9ff" ${ST}/>`,
+    chest: `<path d="M16 55 Q32 61 48 55" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/><path d="M32 37 V58" stroke="#e0f7ff" stroke-width="2"/>`,
+    hold: `<path d="M53 63 V22" stroke="${O}" stroke-width="5" stroke-linecap="round"/><path d="M53 63 V22" stroke="#cfe9f5" stroke-width="2.6" stroke-linecap="round"/><path d="M53 8 L58 15 L53 22 L48 15Z" fill="#7be3ff" ${ST}/><path d="M53 11 L55.5 15 L53 19" fill="none" stroke="#fff" stroke-width="1.4" stroke-linecap="round"/><circle cx="49.4" cy="49" r="3.3" fill="url(#sk)" ${ST}/>`,
+    hairF: `<path d="M19 25 C21 17 26 14.6 32 14.6 C38 14.6 43 17 45 25 C41 21 36 20 32 20 C28 20 23 21 19 25Z" fill="#e8f9ff" ${ST}/>`,
+    hat: `<path d="M22 16 C24 10 29 6 34 2 C34 8 39 12 42 16Z" fill="#5bc0f0" ${ST}/><ellipse cx="32" cy="17" rx="14" ry="4.4" fill="#fff" ${ST}/><circle cx="34" cy="2.4" r="2.6" fill="#fff" ${ST}/>`,
+  }),
+
+  poison: hero({
+    b1: '#7c4ac4', b2: '#3d1d72', boots: '#2a1a44',
+    chest: `<path d="M20.5 49 Q32 53.6 43.5 49" stroke="#1f1235" stroke-width="3.2" fill="none" stroke-linecap="round"/><path d="M23 38 L41 52" stroke="#a3e635" stroke-width="2.4" opacity=".8"/>`,
+    hold: `<g transform="translate(3 -1)"><path d="M46 38 h8 v5 c3 2 5 5 4 10 c-1 5 -5 7 -8 7 c-3 0 -7 -2 -8 -7 c-1 -5 1 -8 4 -10z" fill="#d7f7a0" opacity=".95" ${ST}/><path d="M41 49 c3 -2 6 2 9 0 c3 -2 6 1 8 0 c0 6 -4 9 -8 9 c-4 0 -9 -3 -9 -9z" fill="#84cc16"/><circle cx="46" cy="53" r="1.6" fill="#fff" opacity=".8"/><rect x="46" y="35" width="8" height="4" rx="1.5" fill="#8b5a2b" ${ST}/></g><path d="M12 56 L8 44" stroke="${O}" stroke-width="5" stroke-linecap="round"/><path d="M12 56 L8 44" stroke="#cbd5e1" stroke-width="2.6" stroke-linecap="round"/><path d="M8 44 L7 38" stroke="#a3e635" stroke-width="2" stroke-linecap="round"/>`,
+    lower: `<path d="M19.6 30.6 C25 28.6 39 28.6 44.4 30.6 C44 36.6 38 41 32 41 C26 41 20 36.6 19.6 30.6Z" fill="#3f8a3a" ${ST}/>`,
+    hat: `<path d="M16 31 C13 12 24 7.6 32 7.6 C40 7.6 51 12 48 31 C46 22.6 40 19.4 32 19.4 C24 19.4 18 22.6 16 31Z" fill="#3b2c63" ${ST}/>`,
+  }),
+
+  bomber: hero({
+    b1: '#f08a2a', b2: '#a8480f', boots: '#3b2a1a',
+    chest: `<path d="M20.5 49 Q32 53.6 43.5 49" stroke="#3a2412" stroke-width="3.6" fill="none" stroke-linecap="round"/><path d="M22 39 L40 53" stroke="#3a2412" stroke-width="3.2"/><circle cx="29" cy="45.4" r="1.8" fill="#fde047"/>`,
+    hold: `<circle cx="51" cy="44" r="10.5" fill="#2a2f3a" ${ST}/><ellipse cx="47.6" cy="40" rx="3.4" ry="2" transform="rotate(-35 47.6 40)" fill="#fff" opacity=".4"/><rect x="47" y="31" width="8" height="5" rx="1.5" fill="#d1a057" ${ST}/><path d="M51 31 C51 26 55 26 56 22" fill="none" stroke="${O}" stroke-width="3.4" stroke-linecap="round"/><path d="M51 31 C51 26 55 26 56 22" fill="none" stroke="#e3c28a" stroke-width="1.5" stroke-linecap="round"/><path d="M58 15.4 l1.2 3 3 1.2 -3 1.2 -1.2 3 -1.2 -3 -3 -1.2 3 -1.2z" fill="#fde047" stroke="#f97316" stroke-width="1"/>`,
+    lower: `<path d="M17.4 29 C17.6 44 26 46 32 46 C38 46 46.4 44 46.6 29 C43 36 39 37.6 32 37.6 C25 37.6 21 36 17.4 29Z" fill="#b96a2e" ${ST}/><path d="M28 33.4 Q32 35.6 36 33.4" fill="none" stroke="${O}" stroke-width="1.6" stroke-linecap="round"/>`,
+    hat: `<path d="M17 21.6 C16 8 26 5 32 5 C38 5 48 8 47 21.6Z" fill="#fbbf24" ${ST}/><rect x="15" y="19.6" width="34" height="4.6" rx="2.2" fill="#f59e0b" ${ST}/><circle cx="25" cy="14" r="5" fill="#a5f3fc" ${ST}/><circle cx="39" cy="14" r="5" fill="#a5f3fc" ${ST}/><path d="M23 12 l3 -1.4" stroke="#fff" stroke-width="1.4" stroke-linecap="round"/>`,
+  }),
+
+  thunder: hero({
+    robe: true, b1: '#5b86ff', b2: '#2a3fb0', s1: '#ffe6cd', s2: '#e8a77a',
+    hairB: `<path d="M13 26 L9 14 L17 17 L16 7 L24 12 L28 4 L32 11 L36 4 L40 12 L48 7 L47 17 L55 14 L51 26 C54 38 50 46 44 46 L20 46 C14 46 10 38 13 26Z" fill="#f4f8ff" ${ST}/>`,
+    chest: `<path d="M16 55 Q32 61 48 55" fill="none" stroke="#fde047" stroke-width="3" stroke-linecap="round"/><path d="M34 38 L28 47 H33 L30 56 L38 45 H33Z" fill="#fde047" ${S(1.2)}/>`,
+    hold: `<g transform="translate(51 38)"><path d="M3 -12 L-6 2 H0 L-3 14 L7 -2 H1Z" fill="#fff3a0" ${S(1.6)}/></g><g transform="translate(9 32)"><path d="M2 -9 L-5 2 H0 L-2 11 L6 -2 H1Z" fill="#fff3a0" ${S(1.4)}/></g>`,
+    hairF: `<path d="M18 25 C19 15 25 13.4 32 13.4 C39 13.4 45 15 46 25 C42 20 38 17 35 18 C33 16 30 16 28 18 C25 17 21 20 18 25Z" fill="#f4f8ff" ${ST}/>`,
+    mouth: 'open',
+  }),
+
+  sniper: hero({
+    b1: '#9468f0', b2: '#5121b0', boots: '#2a1a44',
+    chest: `<path d="M32 37 V58" stroke="#3d1a7a" stroke-width="2"/><circle cx="26" cy="46" r="1.6" fill="#fde047"/><circle cx="26" cy="52" r="1.6" fill="#fde047"/>`,
+    lower: `<path d="M19.4 31 C25 29.4 39 29.4 44.6 31 C44.4 38 38 40 32 40 C26 40 19.6 38 19.4 31Z" fill="#e0405a" ${ST}/>`,
+    front: `<g transform="rotate(-24 34 48)"><rect x="2" y="45.4" width="56" height="5.4" rx="2.4" fill="#4b5563" ${ST}/><rect x="2" y="43.6" width="16" height="9" rx="3" fill="#92602d" ${ST}/><rect x="25" y="41" width="13" height="5" rx="2" fill="#1f2937" ${ST}/><circle cx="25.6" cy="43.6" r="2" fill="#7dd3fc"/><rect x="55" y="44.6" width="5" height="7" rx="1.4" fill="#111827" ${ST}/></g>`,
+    hat: `<ellipse cx="32" cy="16" rx="21" ry="5.4" fill="#33264f" ${ST}/><path d="M20 15 C20 6 26 4 32 4 C38 4 44 6 44 15Z" fill="#40306a" ${ST}/><path d="M20 12.6 Q32 16 44 12.6" fill="none" stroke="#e0405a" stroke-width="3"/><path d="M42 8 C50 0 58 4 61 8 C54 6 49 9 45 12Z" fill="#f43f5e" ${ST}/>`,
+  }),
+
+  gunner: hero({
+    b1: '#98a6bb', b2: '#505b6d', boots: '#3a3f4a',
+    chest: `<path d="M20 47 H44 M23 40 L22 56 M41 40 L42 56" stroke="#fbbf24" stroke-width="2.4"/>`,
+    front: `<path d="M13 56 L22 50 L60 50 L60 42 L22 42 L13 50Z" fill="none"/><rect x="18" y="43" width="22" height="11" rx="3.4" fill="#68758a" ${ST}/><rect x="38" y="42" width="22" height="3.6" rx="1.6" fill="#374151" ${ST}/><rect x="38" y="46.6" width="22" height="3.6" rx="1.6" fill="#374151" ${ST}/><rect x="38" y="51.2" width="22" height="3.6" rx="1.6" fill="#374151" ${ST}/><circle cx="62" cy="47.8" r="0" /><path d="M22 54 L16 62" stroke="${O}" stroke-width="3" stroke-linecap="round"/><rect x="21" y="45" width="6" height="7" rx="1.4" fill="#fbbf24" ${S(1.4)}/><circle cx="14.6" cy="51.6" r="3.3" fill="url(#sk)" ${ST}/>`,
+    hat: `<path d="M17 21.6 C15 8 25 4.6 32 4.6 C39 4.6 49 8 47 21.6Z" fill="#8795ab" ${ST}/><rect x="15.4" y="19.6" width="33.2" height="4.6" rx="2.2" fill="#667389" ${ST}/><path d="M32 5 V19" stroke="#fbbf24" stroke-width="3"/><rect x="21" y="13.6" width="22" height="5.6" rx="2.8" fill="#38bdf8" ${ST} opacity=".9"/>`,
+  }),
+
+  bard: hero({
+    b1: '#f06ab0', b2: '#a3205f', boots: '#5a1f3e',
+    chest: `<path d="M20 48 H44" stroke="#fde047" stroke-width="2.6"/><circle cx="32" cy="48" r="2.4" fill="#fde047" ${S(1)}/>`,
+    hold: `<g transform="rotate(-24 49 46)"><ellipse cx="46" cy="50" rx="9.4" ry="8" fill="#c98a4b" ${ST}/><circle cx="46" cy="50" r="2.8" fill="#4a2c12"/><rect x="51" y="31" width="4.2" height="19" rx="1.6" fill="#7a4a21" ${ST}/><path d="M43 46 L58 54 M43 54 L58 46" stroke="#f8fafc" stroke-width=".9" opacity=".8"/></g><path d="M11 14 V6 L17 5 V13" fill="none" stroke="#fde047" stroke-width="2" stroke-linecap="round"/><ellipse cx="10" cy="14.4" rx="2.6" ry="2" fill="#fde047"/><ellipse cx="16" cy="13.4" rx="2.6" ry="2" fill="#fde047"/>`,
+    hat: `<path d="M17 21 C15 9 25 7 33 8 C41 7 50 9 47 21 C43 15 38 14 32 14 C26 14 21 15 17 21Z" fill="#e0408f" ${ST}/><path d="M42 11 C48 2 58 4 62 1 C60 9 54 12 47 12Z" fill="#fde047" ${ST}/><path d="M48 9 C52 6 55 6 58 4" stroke="#f59e0b" stroke-width="1.2" fill="none"/>`,
+    hairF: `<path d="M18.4 24 C20 18 25 16.6 28 18 C30 19.6 30 21 28 22 C25 20 22 22 18.4 24Z" fill="#7a2a4c" ${ST}/>`,
+  }),
+
+  banner: hero({
+    b1: '#dfe5ee', b2: '#7b8798', boots: '#3a3f4a', s1: '#ffe0bf', s2: '#e3a478',
+    back: `<path d="M56 63 V4" stroke="${O}" stroke-width="5" stroke-linecap="round"/><path d="M56 63 V4" stroke="#b8c2d0" stroke-width="2.4" stroke-linecap="round"/><circle cx="56" cy="3.6" r="3" fill="#fbbf24" ${ST}/><path d="M55 7 C48 4 44 12 36 8 L36 27 C44 31 48 23 55 26Z" fill="#e0334e" ${ST}/><path d="M46 13 l1.6 3.4 3.6 .5 -2.6 2.5 .6 3.6 -3.2 -1.7 -3.2 1.7 .6 -3.6 -2.6 -2.5 3.6 -.5z" fill="#fde047"/>`,
+    chest: `<path d="M24 38 H40 V57 L32 61 L24 57Z" fill="#e0334e" ${ST}/><path d="M32 41 l1.6 3.4 3.6 .5 -2.6 2.5 .6 3.6 -3.2 -1.7 -3.2 1.7 .6 -3.6 -2.6 -2.5 3.6 -.5z" fill="#fde047"/>`,
+    hat: `<path d="M16.6 30 C14 13 24 8.4 32 8.4 C40 8.4 50 13 47.4 30 C45.4 22 40 19.4 32 19.4 C24 19.4 18.6 22 16.6 30Z" fill="#cfd7e3" ${ST}/><path d="M32 8.6 V19" stroke="#8a95a6" stroke-width="2"/><path d="M30 9 C24 2 34 -1 40 3 C44 6 38 10 34 9Z" fill="#e0334e" ${ST}/>`,
+  }),
+
+  reaper: hero({
+    robe: true, b1: '#46325f', b2: '#170e2c', boots: '#150d2e',
+    head: `<circle cx="32" cy="27" r="13" fill="#f6efdb" ${ST}/>`,
+    noFace: true,
+    chest: `<path d="M14 58 Q32 64 50 58" fill="none" stroke="#e879f9" stroke-width="2.4" stroke-linecap="round" opacity=".8"/>`,
+    hold: `<path d="M52 63 L52 8" stroke="${O}" stroke-width="5.4" stroke-linecap="round"/><path d="M52 63 L52 8" stroke="#8b5a2b" stroke-width="2.8" stroke-linecap="round"/><path d="M52 6 C40 2 32 8 28 18 C38 10 46 10 52 13Z" fill="#e8edf5" ${ST}/><path d="M50 7 C42 5 36 8 32 13" fill="none" stroke="#fff" stroke-width="1.4" stroke-linecap="round" opacity=".8"/><circle cx="49.4" cy="50" r="3.3" fill="#f6efdb" ${ST}/>`,
+    hat: `<ellipse cx="25.6" cy="27" rx="4.6" ry="5.2" fill="#1c1033"/><ellipse cx="38.4" cy="27" rx="4.6" ry="5.2" fill="#1c1033"/><circle cx="25.6" cy="27.6" r="2.2" fill="#f0abfc"/><circle cx="38.4" cy="27.6" r="2.2" fill="#f0abfc"/><path d="M32 31.6 L30 35 H34Z" fill="#1c1033"/><path d="M26 38 V35.4 M29 38.6 V36 M32 38.8 V36 M35 38.6 V36 M38 38 V35.4" stroke="${O}" stroke-width="1.4" stroke-linecap="round"/><path d="M15 33 C12 12 22 6 32 6 C42 6 52 12 49 33 C47 22 40 16 32 16 C24 16 17 22 15 33Z" fill="#2c1d46" ${ST}/>`,
+  }),
+
+  joker: hero({
+    b1: '#ef4468', b2: '#4a3bc0', defs: L('sp', '#ef4468', '#c2234a') + L('bl', '#5a74ff', '#3a2eb0'), boots: '#7c3aed',
+    s1: '#fff4f0', s2: '#f2c4b8',
+    chest: `<path d="M32 37 V59" stroke="${O}" stroke-width="2"/><path d="M20 47 L32 41 L44 47 L32 53Z" fill="#fde047" ${S(1.6)}/>`,
+    hold: `<g transform="rotate(-14 52 38)"><rect x="46" y="28" width="10" height="14" rx="2" fill="#fff" ${S(1.4)}/><path d="M51 32 l2 3 -2 3 -2 -3z" fill="#ef4444"/></g><g transform="rotate(10 52 38)"><rect x="49" y="28" width="10" height="14" rx="2" fill="#fff" ${S(1.4)}/><path d="M54 32 l2 3 -2 3 -2 -3z" fill="#111827"/></g><circle cx="49.4" cy="48" r="3.3" fill="url(#sk)" ${ST}/>`,
+    hairF: `<circle cx="32" cy="31.4" r="2.6" fill="#ef4444" ${S(1)}/><path d="M22 30.6 l2 3 -2 3 -2 -3z M42 30.6 l2 3 -2 3 -2 -3z" fill="#5a74ff" opacity=".85"/>`,
+    hat: `<path d="M16 22 C10 14 8 8 7 3 C16 6 22 12 28 18Z" fill="url(#sp)" ${ST}/><path d="M48 22 C54 14 56 8 57 3 C48 6 42 12 36 18Z" fill="url(#bl)" ${ST}/><path d="M24 19 C24 12 28 6 32 3 C36 6 40 12 40 19Z" fill="#fde047" ${ST}/><ellipse cx="32" cy="19.4" rx="17" ry="4.2" fill="#7c3aed" ${ST}/><circle cx="7" cy="3.4" r="3" fill="#fbbf24" ${ST}/><circle cx="57" cy="3.4" r="3" fill="#fbbf24" ${ST}/><circle cx="32" cy="3" r="3" fill="#fbbf24" ${ST}/>`,
+    mouth: 'open',
+  }),
+
+  alchemist: hero({
+    b1: '#f8fafc', b2: '#aebbd0', boots: '#35506a', s1: '#ffe3c2', s2: '#ebab80',
+    chest: `<path d="M24 37.6 L32 46 L40 37.6" fill="#2dd4bf" ${ST}/><path d="M32 46 V60" stroke="#94a3b8" stroke-width="2"/><rect x="23" y="49" width="6" height="6" rx="1.4" fill="#cbd5e1" ${S(1.2)}/>`,
+    hold: `<path d="M47 33 h6 v5 c6 3 9 8 7 14 c-2 6 -7 8 -10 8 c-3 0 -8 -2 -10 -8 c-2 -6 1 -11 7 -14z" fill="#e0f7fa" opacity=".95" ${ST}/><path d="M38.4 49 c4 -3 7 2 11 0 c4 -2 8 1 11 0 c0 7 -5 11 -11 11 c-6 0 -11 -4 -11 -11z" fill="#34d399"/><circle cx="46" cy="53" r="1.8" fill="#fff" opacity=".85"/><circle cx="53" cy="56" r="1.2" fill="#fff" opacity=".85"/><rect x="46.6" y="30.4" width="7" height="4.4" rx="1.6" fill="#8b5a2b" ${ST}/><circle cx="51" cy="24" r="2" fill="#6ee7b7" opacity=".9"/><circle cx="55" cy="19" r="1.4" fill="#6ee7b7" opacity=".8"/>`,
+    hairF: `<path d="M18 26 C17 14 25 10 32 10 C39 10 47 14 46 26 C44 19 38 15 32 17 C26 15 20 19 18 26Z" fill="#14b8a6" ${ST}/><path d="M24 11 L22 5 L28 9 M34 9 L36 3 L40 9" fill="#14b8a6" ${ST}/>`,
+    hat: `<rect x="16.6" y="14.4" width="30.8" height="4.4" rx="2" fill="#7a5230" ${ST}/><circle cx="24" cy="14" r="5.4" fill="#67e8f9" ${ST}/><circle cx="40" cy="14" r="5.4" fill="#67e8f9" ${ST}/><circle cx="22.4" cy="12.4" r="1.6" fill="#fff" opacity=".8"/><circle cx="38.4" cy="12.4" r="1.6" fill="#fff" opacity=".8"/>`,
+  }),
+
+  chrono: hero({
+    robe: true, b1: '#7a52f0', b2: '#3a1fa8', s1: '#fff0dc', s2: '#e9b48e',
+    chest: `<path d="M22 44 l1 2.2 2.4 .3 -1.8 1.7 .5 2.4 -2.1 -1.2 -2.1 1.2 .5 -2.4 -1.8 -1.7 2.4 -.3z M40 50 l1 2.2 2.4 .3 -1.8 1.7 .5 2.4 -2.1 -1.2 -2.1 1.2 .5 -2.4 -1.8 -1.7 2.4 -.3z" fill="#fde047"/><path d="M14 56 Q32 62 50 56" fill="none" stroke="#fbbf24" stroke-width="2.6" stroke-linecap="round"/>`,
+    hold: `<circle cx="51" cy="42" r="10" fill="#fbbf24" ${ST}/><circle cx="51" cy="42" r="7.4" fill="#fff8e1" ${S(1.2)}/><path d="M51 42 V36.6 M51 42 L55 44.6" stroke="${O}" stroke-width="1.8" stroke-linecap="round"/><circle cx="51" cy="31" r="2.6" fill="#fbbf24" ${ST}/><path d="M51 31 V29" stroke="${O}" stroke-width="2"/><path d="M42 33 l1 2 2 1 -2 1 -1 2 -1 -2 -2 -1 2 -1z" fill="#5eead4"/>`,
+    hat: `<path d="M15 24 C14 12 22 7 32 7 C42 7 50 12 49 24 C44 19 38 17.6 32 17.6 C26 17.6 20 19 15 24Z" fill="#14b8a6" ${ST}/><path d="M15.4 22 C20 19 26 17.6 32 17.6 C38 17.6 44 19 48.6 22" fill="none" stroke="#fde047" stroke-width="3" stroke-linecap="round"/><circle cx="32" cy="12.4" r="4.4" fill="#fff8e1" ${S(1.4)}/><path d="M32 12.4 V9.6 M32 12.4 L34 13.6" stroke="${O}" stroke-width="1.2" stroke-linecap="round"/><path d="M42 8 C48 3 52 6 52 11 C48 8 46 9 44 12Z" fill="#14b8a6" ${ST}/>`,
+  }),
+
+  hexer: hero({
+    robe: true, b1: '#6a42b8', b2: '#2a1360',
+    head: `<circle cx="32" cy="27" r="13" fill="#1a0f2e" ${ST}/>`, glow: '#f0abfc', noBlush: true, mouth: 'none', eyeY: 27,
+    chest: `<path d="M20 48 Q32 54 44 48" fill="none" stroke="#c084fc" stroke-width="2.6" stroke-linecap="round"/><circle cx="32" cy="51" r="2.6" fill="#f0abfc" ${S(1)}/>`,
+    hold: `<circle cx="51" cy="40" r="9.6" fill="#f5eaff" ${ST}/><circle cx="51" cy="40" r="5.2" fill="#a855f7" ${S(1.4)}/><ellipse cx="51" cy="40" rx="1.4" ry="4.2" fill="${O}"/><circle cx="49.4" cy="38" r="1.4" fill="#fff"/><path d="M51 27 V23 M60 31 L63 28 M42 31 L39 28" stroke="#c084fc" stroke-width="2" stroke-linecap="round"/><circle cx="49.4" cy="53" r="3.3" fill="#d6c4f0" ${ST}/>`,
+    hat: `<path d="M15 32 C12 12 22 6.6 32 6.6 C42 6.6 52 12 49 32 C47.4 22 40 15 32 15 C24 15 16.6 22 15 32Z" fill="#4a2a8c" ${ST}/><path d="M32 8 L29 15 H35Z" fill="#c084fc"/>`,
+  }),
+};
+
+// ───────────────────────── ВРАГИ-МОНСТРЫ ─────────────────────────
+const club = (x, y, r = 24) => `<g transform="rotate(${r} ${x} ${y})"><rect x="${x - 3.4}" y="${y - 24}" width="6.8" height="30" rx="3" fill="#8b5a2b" ${ST}/><ellipse cx="${x}" cy="${y - 24}" rx="7.4" ry="9.4" fill="#a8703a" ${ST}/><path d="M${x - 6} ${y - 28} l-3 -2 M${x + 6} ${y - 28} l3 -2 M${x} ${y - 33} v-3" stroke="#e5e7eb" stroke-width="2.2" stroke-linecap="round"/></g>`;
+const ears = (skin, dark) => `<path d="M19 27 L3 18 L18 36Z" fill="${skin}" ${ST}/><path d="M45 27 L61 18 L46 36Z" fill="${skin}" ${ST}/><path d="M17 28 L8 22 L17 33Z M47 28 L56 22 L47 33Z" fill="${dark}" opacity=".6"/>`;
+
 export const ENEMY_ART = {
-  grunt: wrap(L('sk', '#bbf7a0', '#3f9b3f') + L('ear', '#86d96b', '#2f7d32'), `
-    <path d="M16 32 L1 20 L12 46Z" fill="url(#ear)" ${ST}/><path d="M48 32 L63 20 L52 46Z" fill="url(#ear)" ${ST}/>
-    <ellipse cx="32" cy="36" rx="19" ry="19" fill="url(#sk)" ${ST}/>
-    <ellipse cx="23" cy="32" rx="5.6" ry="4.6" fill="#fef08a" ${ST}/><ellipse cx="41" cy="32" rx="5.6" ry="4.6" fill="#fef08a" ${ST}/>
-    <rect x="22.2" y="29.4" width="2" height="5.4" rx="1" fill="${O}"/><rect x="40" y="29.4" width="2" height="5.4" rx="1" fill="${O}"/>
-    <path d="M15 26 L28 30 M49 26 L36 30" stroke="${O}" stroke-width="3" stroke-linecap="round"/>
-    <path d="M30 37 L32 42 L34 37" fill="none" stroke="#2f7d32" stroke-width="2" stroke-linecap="round"/>
-    <path d="M20 46 Q32 54 44 46 Q32 49 20 46Z" fill="#3b0d0d" ${ST}/>
-    <path d="M24 47 L26 52 L28 48 M40 47 L38 52 L36 48" fill="#fff" ${S(1.4)}/>`),
+  grunt: hero({
+    b1: '#9a6a36', b2: '#5e3a1a', boots: '#5aa23c', s1: '#a9ec7a', s2: '#4aa53a',
+    back: ears('#8fdc63', '#2f7d2a'),
+    chest: `<path d="M20 52 L44 52 L42 59 L38 55 L34 60 L30 55 L26 60 L22 56Z" fill="#6b4423" ${ST}/>`,
+    hold: club(51, 52, 18),
+    angry: true, mouth: 'fangs', noBlush: true, eye: '#3a2a00',
+    hairF: `<path d="M26 12.6 C28 8 36 8 38 12.6 C34 11 30 11 26 12.6Z" fill="#2f6b24" ${ST}/>`,
+  }),
 
-  runner: wrap(L('fur', '#cbd5e1', '#64748b') + L('mz', '#fff7ed', '#fdba74'), `
-    <path d="M10 22 L18 4 L28 18Z" fill="url(#fur)" ${ST}/><path d="M54 22 L46 4 L36 18Z" fill="url(#fur)" ${ST}/>
-    <path d="M14 24 L18 11 L24 20Z" fill="#fda4af" opacity=".8"/><path d="M50 24 L46 11 L40 20Z" fill="#fda4af" opacity=".8"/>
-    <path d="M9 26 C9 18 16 15 22 17 L32 20 L42 17 C48 15 55 18 55 26 C55 38 48 48 38 55 L32 59 L26 55 C16 48 9 38 9 26Z" fill="url(#fur)" ${ST}/>
-    <path d="M32 32 C40 32 46 38 42 47 C40 54 36 57 32 57 C28 57 24 54 22 47 C18 38 24 32 32 32Z" fill="url(#mz)" ${ST}/>
-    <path d="M27 38 L32 43 L37 38 Q32 35 27 38Z" fill="${O}"/>
-    <path d="M17 28 L27 31 L25 35 L16 33Z M47 28 L37 31 L39 35 L48 33Z" fill="#fde047" ${S(1.6)}/>
-    <circle cx="22" cy="32.4" r="1.4" fill="${O}"/><circle cx="42" cy="32.4" r="1.4" fill="${O}"/>
-    <path d="M26 50 L28 55 L30 50 M34 50 L36 55 L38 50" fill="#fff" ${S(1.2)}/>`),
+  runner: hero({
+    b1: '#b7c0cf', b2: '#6e7a8f', boots: '#56617a', s1: '#d2d9e5', s2: '#8691a8',
+    back: `<path d="M44 56 C60 54 62 38 52 30 C56 40 50 48 42 50Z" fill="#aeb8c9" ${ST}/>`,
+    hairB: `<path d="M17 20 L20 3 L31 15Z" fill="#aab4c6" ${ST}/><path d="M47 20 L44 3 L33 15Z" fill="#aab4c6" ${ST}/><path d="M20 15 L21.4 8 L26 13Z M44 15 L42.6 8 L38 13Z" fill="#ff9fb0"/>`,
+    chest: `<path d="M26 40 Q32 47 38 40 L36 55 Q32 58 28 55Z" fill="#eef2f7" opacity=".9"/>`,
+    glow: '#fde047', angry: true, noBlush: true, eyeY: 25.4, mouth: 'none',
+    lower: `<ellipse cx="32" cy="34" rx="8.6" ry="6.4" fill="#eef2f7" ${ST}/><path d="M28.4 30.6 Q32 28.4 35.6 30.6 Q32 34 28.4 30.6Z" fill="${O}"/><path d="M26 36 Q32 40 38 36" fill="none" stroke="${O}" stroke-width="1.6" stroke-linecap="round"/><path d="M28.4 36.6 l1 2.8 1.2 -2.4 M35.6 36.6 l-1 2.8 -1.2 -2.4" fill="#fff" ${S(.8)}/>`,
+  }),
 
-  swarm: wrap(L('rf', '#d6d3d1', '#78716c'), `
-    <circle cx="13" cy="21" r="11" fill="url(#rf)" ${ST}/><circle cx="51" cy="21" r="11" fill="url(#rf)" ${ST}/>
-    <circle cx="13" cy="21" r="6.4" fill="#fda4af"/><circle cx="51" cy="21" r="6.4" fill="#fda4af"/>
-    <ellipse cx="32" cy="36" rx="18" ry="17" fill="url(#rf)" ${ST}/>
-    <path d="M24 42 C24 36 40 36 40 42 C40 50 36 56 32 56 C28 56 24 50 24 42Z" fill="#e7e5e4" ${ST}/>
-    <circle cx="32" cy="52" r="3.4" fill="#f472b6" ${ST}/>
-    <circle cx="23" cy="32" r="3.4" fill="${O}"/><circle cx="41" cy="32" r="3.4" fill="${O}"/><circle cx="22" cy="30.8" r="1.1" fill="#fff"/><circle cx="40" cy="30.8" r="1.1" fill="#fff"/>
-    <path d="M24 46 L8 42 M24 48 L9 51 M40 46 L56 42 M40 48 L55 51" stroke="#fafaf9" stroke-width="1.2" stroke-linecap="round"/>
-    <rect x="29" y="55" width="3" height="5" rx="1" fill="#fff" ${S(1.2)}/><rect x="32.4" y="55" width="3" height="5" rx="1" fill="#fff" ${S(1.2)}/>`),
+  swarm: hero({
+    b1: '#b3a597', b2: '#7a6c5e', boots: '#e8a0b0', s1: '#cfc4b8', s2: '#8d7f70',
+    back: `<path d="M42 58 C58 60 62 46 56 38 C54 46 50 52 40 53Z" fill="#f2a9b8" ${ST}/>`,
+    hairB: `<circle cx="17" cy="14" r="9.6" fill="#bdb0a3" ${ST}/><circle cx="47" cy="14" r="9.6" fill="#bdb0a3" ${ST}/><circle cx="17" cy="14" r="5.4" fill="#f9a8c0"/><circle cx="47" cy="14" r="5.4" fill="#f9a8c0"/>`,
+    noBlush: true, mouth: 'none',
+    lower: `<path d="M26 31 Q32 26 38 31 Q36 40 32 40 Q28 40 26 31Z" fill="#e8dfd5" ${ST}/><circle cx="32" cy="38.6" r="2.6" fill="#f472b6" ${S(1.2)}/><path d="M27 36 L12 33 M27 38 L13 42 M37 36 L52 33 M37 38 L51 42" stroke="#faf6f2" stroke-width="1.1" stroke-linecap="round"/><rect x="29.6" y="40" width="2.2" height="3.6" rx=".8" fill="#fff" ${S(.9)}/><rect x="32.2" y="40" width="2.2" height="3.6" rx=".8" fill="#fff" ${S(.9)}/>`,
+  }),
 
-  brute: wrap(L('bk', '#f0a98f', '#a8523a') + L('sn', '#fecdd3', '#f472b6'), `
-    <path d="M12 22 L4 10 L22 16Z" fill="url(#bk)" ${ST}/><path d="M52 22 L60 10 L42 16Z" fill="url(#bk)" ${ST}/>
-    <ellipse cx="32" cy="34" rx="25" ry="21" fill="url(#bk)" ${ST}/>
-    <ellipse cx="32" cy="44" rx="14" ry="10.5" fill="url(#sn)" ${ST}/>
-    <ellipse cx="27" cy="44" rx="2.6" ry="3.6" fill="#9d174d"/><ellipse cx="37" cy="44" rx="2.6" ry="3.6" fill="#9d174d"/>
-    <path d="M17 46 C10 44 8 34 12 26 C15 34 19 38 22 42Z" fill="#fffbeb" ${ST}/><path d="M47 46 C54 44 56 34 52 26 C49 34 45 38 42 42Z" fill="#fffbeb" ${ST}/>
-    <circle cx="22" cy="29" r="3.4" fill="#fde047" ${ST}/><circle cx="42" cy="29" r="3.4" fill="#fde047" ${ST}/>
-    <circle cx="22" cy="29.4" r="1.3" fill="${O}"/><circle cx="42" cy="29.4" r="1.3" fill="${O}"/>
-    <path d="M14 22 L27 27 M50 22 L37 27" stroke="${O}" stroke-width="3" stroke-linecap="round"/>`),
+  brute: hero({
+    b1: '#8a5a32', b2: '#4e2e14', boots: '#3a2412', s1: '#f2b19a', s2: '#b8624a',
+    hairB: `<path d="M17 19 L9 8 L24 13Z" fill="#c9785f" ${ST}/><path d="M47 19 L55 8 L40 13Z" fill="#c9785f" ${ST}/>`,
+    chest: `<path d="M22 38 L32 44 L42 38 L44 56 Q32 61 20 56Z" fill="#6b3f1f" ${ST}/><path d="M24 45 L22 41 L26 43Z M40 45 L42 41 L38 43Z M32 52 l-2 -4 4 0z" fill="#d1d5db" ${S(1)}/>`,
+    hold: `<g transform="rotate(20 52 50)"><rect x="49.6" y="26" width="5" height="34" rx="2.4" fill="#7a4a21" ${ST}/><path d="M52 26 C42 26 40 38 44 42 L52 38Z" fill="#cbd5e1" ${ST}/><path d="M52 26 C62 26 62 38 58 42 L52 38Z" fill="#94a3b8" ${ST}/></g>`,
+    head: `<ellipse cx="32" cy="27" rx="16" ry="13.6" fill="url(#sk)" ${ST}/>`, angry: true, noBlush: true, mouth: 'none', eyeY: 24.6, eye: '#3a0d0d',
+    lower: `<ellipse cx="32" cy="33.4" rx="9.4" ry="6.6" fill="#ffc3d2" ${ST}/><ellipse cx="28.4" cy="33.4" rx="1.8" ry="2.6" fill="#9d174d"/><ellipse cx="35.6" cy="33.4" rx="1.8" ry="2.6" fill="#9d174d"/><path d="M22 36 C17 36 14 30 15 24 C18 30 20 31 24 32Z" fill="#fffbeb" ${ST}/><path d="M42 36 C47 36 50 30 49 24 C46 30 44 31 40 32Z" fill="#fffbeb" ${ST}/>`,
+  }),
 
-  knight: wrap(L('st', '#e2e8f0', '#64748b', 0, 0, 1, 0) + L('pl', '#fb7185', '#be123c')+ L('dk', '#475569', '#1e293b'), `
-    <path d="M32 18 C20 6 26 -1 38 1 C46 3 44 12 36 17Z" fill="url(#pl)" ${ST}/>
-    <path d="M13 34 C13 22 21 15 32 15 C43 15 51 22 51 34 L51 54 L40 58 L32 56 L24 58 L13 54Z" fill="url(#st)" ${ST}/>
-    <path d="M32 15 V56" stroke="#f8fafc" stroke-width="3" opacity=".55"/><path d="M32 15 V56" stroke="${O}" stroke-width="1" opacity=".5"/>
-    <path d="M16 30 H48 V39 H16Z" fill="url(#dk)" ${ST}/>
-    <circle cx="23" cy="34.5" r="2.4" fill="#67e8f9"/><circle cx="41" cy="34.5" r="2.4" fill="#67e8f9"/>
-    <circle cx="18" cy="48" r="1.8" fill="#cbd5e1" ${S(1)}/><circle cx="46" cy="48" r="1.8" fill="#cbd5e1" ${S(1)}/>
-    <path d="M22 46 H28 M36 46 H42 M24 51 H29 M35 51 H40" stroke="${O}" stroke-width="1.8" stroke-linecap="round" opacity=".7"/>`),
+  knight: hero({
+    b1: '#e8edf5', b2: '#6c7a90', boots: '#3a4252', defs: L('sh', '#5b8cff', '#2a4fc0'),
+    chest: `<path d="M22 39 H42 L40 53 Q32 57 24 53Z" fill="#cfd7e3" ${ST}/><path d="M32 40 V55" stroke="#8a95a6" stroke-width="1.6"/>`,
+    hold: `<circle cx="14" cy="49" r="9.6" fill="url(#sh)" ${ST}/><circle cx="14" cy="49" r="4.4" fill="#fbbf24" ${S(1.2)}/><path d="M14 44.6 V53.4 M9.6 49 H18.4" stroke="#fde68a" stroke-width="1.2"/><g transform="rotate(10 52 46)"><rect x="50" y="20" width="4.4" height="30" rx="1.6" fill="#e8edf5" ${ST}/><rect x="45.6" y="48" width="13.2" height="4" rx="1.8" fill="#fbbf24" ${ST}/><rect x="50.4" y="52" width="3.6" height="7" rx="1.6" fill="#7a4a21" ${ST}/></g>`,
+    noFace: true,
+    head: `<path d="M17.6 27 C17 12 25 8 32 8 C39 8 47 12 46.4 27 L46.4 38 C44 41 20 41 17.6 38Z" fill="#d5dde9" ${ST}/><path d="M32 8 V40" stroke="#9aa6b8" stroke-width="2"/>`,
+    hat: `<path d="M20 25 H44 V32 H20Z" fill="#1f2937" ${ST}/><ellipse cx="26" cy="28.6" rx="2.6" ry="1.8" fill="#67e8f9"/><ellipse cx="38" cy="28.6" rx="2.6" ry="1.8" fill="#67e8f9"/><path d="M30 8.6 C23 1 33 -1 40 3 C45 6 38 11 34 9.6Z" fill="#e0334e" ${ST}/>`,
+  }),
 
-  wraith: wrap(L('gh', '#faf5ff', '#8b5cf6') + Rg('ey', '#ffffff', '#22d3ee', .5, .5, .5), `
-    <path d="M10 56 L10 28 C10 12 20 4 32 4 C44 4 54 12 54 28 L54 56 L46 49 L39 58 L32 49 L25 58 L18 49Z" fill="url(#gh)" opacity=".94" ${ST}/>
-    <ellipse cx="23" cy="28" rx="6.5" ry="8" fill="#1e1b4b"/><ellipse cx="41" cy="28" rx="6.5" ry="8" fill="#1e1b4b"/>
-    <ellipse cx="23" cy="29" rx="2.6" ry="3.6" fill="url(#ey)"/><ellipse cx="41" cy="29" rx="2.6" ry="3.6" fill="url(#ey)"/>
-    <ellipse cx="32" cy="42" rx="4.6" ry="6" fill="#1e1b4b"/>
-    <path d="M16 16 C18 12 22 10 26 10" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" opacity=".6"/>`),
+  wraith: wrap(L('gh', '#fbf7ff', '#9b7bf0') + Rg('ey', '#ffffff', '#22d3ee', .5, .5, .5) + L('arm', '#f3ecff', '#a78bfa'), `
+    <path d="M9 56 C9 34 14 14 32 14 C50 14 55 34 55 56 L48 50 L42 60 L36 51 L30 61 L24 51 L18 60 L14 50Z" fill="url(#gh)" opacity=".95" ${ST}/>
+    <path d="M10 38 C4 40 3 50 8 52 C9 46 12 44 15 43Z M54 38 C60 40 61 50 56 52 C55 46 52 44 49 43Z" fill="url(#arm)" ${ST}/>
+    <ellipse cx="23.6" cy="31" rx="6.4" ry="8" fill="#1e1b4b"/><ellipse cx="40.4" cy="31" rx="6.4" ry="8" fill="#1e1b4b"/>
+    <ellipse cx="23.6" cy="32" rx="2.8" ry="3.8" fill="url(#ey)"/><ellipse cx="40.4" cy="32" rx="2.8" ry="3.8" fill="url(#ey)"/>
+    <ellipse cx="32" cy="45" rx="4.4" ry="5.6" fill="#1e1b4b"/>
+    <path d="M17 22 C19 18 23 16 27 16" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" opacity=".7"/>`),
 
-  shaman: wrap(L('hd', '#4ade80', '#14532d') + Rg('or', '#dcfce7', '#16a34a', .4, .35, .75) + L('wd', '#d9985a', '#6b3d18'), `
-    <path d="M57 62 V16" stroke="${O}" stroke-width="6" stroke-linecap="round"/><path d="M57 62 V16" stroke="url(#wd)" stroke-width="3" stroke-linecap="round"/>
-    <circle cx="57" cy="12" r="6" fill="url(#or)" ${ST}/>
-    <path d="M6 60 C6 32 12 8 30 8 C46 8 52 32 52 60Z" fill="url(#hd)" ${ST}/>
-    <path d="M16 58 C16 40 20 22 30 22 C40 22 44 40 44 58Z" fill="#0b1b10" ${ST}/>
-    <ellipse cx="24.5" cy="38" rx="3.4" ry="2.6" fill="#bef264"/><ellipse cx="36.5" cy="38" rx="3.4" ry="2.6" fill="#bef264"/>
-    <ellipse cx="24.5" cy="38" rx="1" ry="2.2" fill="${O}"/><ellipse cx="36.5" cy="38" rx="1" ry="2.2" fill="${O}"/>
-    <path d="M24 49 Q30.5 54 37 49" fill="none" stroke="#bef264" stroke-width="2" stroke-linecap="round"/>
-    <path d="M12 20 C16 12 22 9 28 9" fill="none" stroke="#bbf7d0" stroke-width="2.4" stroke-linecap="round" opacity=".5"/>
-    <path d="M24 56 L22 62 M30 57 V63 M36 56 L38 62" stroke="#e7e5e4" stroke-width="2" stroke-linecap="round"/>`),
+  shaman: hero({
+    robe: true, b1: '#46b862', b2: '#1c6234', defs: Rg('or', '#e9ffc8', '#65a30d', .4, .35, .75),
+    head: `<circle cx="32" cy="27" r="13" fill="#10230f" ${ST}/>`, glow: '#bef264', noBlush: true, mouth: 'none', eyeY: 27, angry: true,
+    chest: `<path d="M20 44 Q32 52 44 44" fill="none" stroke="#f1f5f9" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 4"/><path d="M14 58 Q32 64 50 58" fill="none" stroke="#fbbf24" stroke-width="2.4" stroke-linecap="round"/>`,
+    hold: `<path d="M54 63 V16" stroke="${O}" stroke-width="5" stroke-linecap="round"/><path d="M54 63 V16" stroke="#8b5a2b" stroke-width="2.6" stroke-linecap="round"/><circle cx="54" cy="12" r="7" fill="url(#or)" ${ST}/><path d="M54 5 v-3 M60 8 l3 -2 M48 8 l-3 -2" stroke="#bef264" stroke-width="2" stroke-linecap="round"/><circle cx="49.4" cy="52" r="3.3" fill="#7bd05a" ${ST}/>`,
+    hat: `<path d="M15 33 C12 12 22 6.4 32 6.4 C42 6.4 52 12 49 33 C47 22.6 40 15.4 32 15.4 C24 15.4 17 22.6 15 33Z" fill="#2f9a50" ${ST}/><path d="M40 8 C46 0 52 3 52 8 C49 6 47 8 45 11Z M45 8 C52 1 58 5 57 11 C54 8 52 9 50 12Z" fill="#ef4444" ${ST}/><path d="M26 37 l-1.2 4 M38 37 l1.2 4" stroke="#f1f5f9" stroke-width="2.2" stroke-linecap="round"/>`,
+  }),
 
-  colossus: wrap(L('rd', '#fda4af', '#9f1239') + L('hn', '#fef3c7', '#b45309') + Rg('ey', '#fffbeb', '#f97316', .5, .5, .5), `
-    <path d="M14 24 C2 22 0 10 6 2 C8 10 14 12 22 14Z" fill="url(#hn)" ${ST}/><path d="M50 24 C62 22 64 10 58 2 C56 10 50 12 42 14Z" fill="url(#hn)" ${ST}/>
-    <path d="M7 34 C7 18 17 10 32 10 C47 10 57 18 57 34 C57 48 49 58 32 58 C15 58 7 48 7 34Z" fill="url(#rd)" ${ST}/>
-    <path d="M10 30 L28 34 L26 40 L12 37Z M54 30 L36 34 L38 40 L52 37Z" fill="${O}"/>
-    <ellipse cx="21" cy="36.5" rx="3.6" ry="2.6" fill="url(#ey)"/><ellipse cx="43" cy="36.5" rx="3.6" ry="2.6" fill="url(#ey)"/>
-    <path d="M32 40 L29 47 H35Z" fill="#7f1d1d" opacity=".8"/>
-    <path d="M16 50 Q32 62 48 50 L46 54 Q32 60 18 54Z" fill="#3b0d0d" ${S(1.6)}/>
-    <path d="M20 52 L22 44 L26 52 M38 52 L42 44 L44 52" fill="#fffbeb" ${S(1.6)}/>
-    <path d="M24 16 L22 24 L26 22 M42 18 L44 26" fill="none" stroke="#7f1d1d" stroke-width="1.4" opacity=".7"/>`),
+  colossus: hero({
+    b1: '#e8706a', b2: '#a02a34', boots: '#4a1a1e', s1: '#f08070', s2: '#b02e3a',
+    hairB: `<path d="M17 20 C4 20 0 8 6 0 C8 8 14 10 22 12Z" fill="#fef3c7" ${ST}/><path d="M47 20 C60 20 64 8 58 0 C56 8 50 10 42 12Z" fill="#fef3c7" ${ST}/>`,
+    chest: `<path d="M18 40 L46 40 L44 56 Q32 61 20 56Z" fill="#8b95a8" ${ST}/><path d="M24 44 H40 M23 50 H41" stroke="#4b5565" stroke-width="2"/><circle cx="32" cy="47" r="3.2" fill="#fbbf24" ${S(1.2)}/>`,
+    hold: club(52, 54, 14).replace('#8b5a2b', '#6b7280').replace('#a8703a', '#4b5563'),
+    head: `<ellipse cx="32" cy="27" rx="16.4" ry="14" fill="url(#sk)" ${ST}/>`, angry: true, noBlush: true, mouth: 'none', eyeY: 25.4, glow: '#ffd24a',
+    lower: `<path d="M21 34 Q32 44 43 34 L41 39 Q32 46 23 39Z" fill="#4a0f14" ${ST}/><path d="M24 36 l2 -6 2.6 6 M40 36 l-2 -6 -2.6 6" fill="#fffbeb" ${S(1.2)}/><path d="M16 14 L22 22 L18 24 M48 13 L43 21" fill="none" stroke="#7f1d1d" stroke-width="1.4" opacity=".7"/>`,
+  }),
 
-  lich: wrap(L('sk', '#fafaf9', '#a8a29e') + L('cr', '#fef08a', '#d97706') + Rg('eg', '#f5d0fe', '#a855f7', .5, .5, .5), `
-    <path d="M17 18 L19 3 L26 12 L32 1 L38 12 L45 3 L47 18Z" fill="url(#cr)" ${ST}/>
-    <circle cx="32" cy="8" r="2.2" fill="#a855f7" stroke="${O}" stroke-width="1"/>
-    <path d="M12 32 C12 18 21 14 32 14 C43 14 52 18 52 32 C52 38 49 41 46 43 L46 52 L18 52 L18 43 C15 41 12 38 12 32Z" fill="url(#sk)" ${ST}/>
-    <ellipse cx="23" cy="32" rx="6.4" ry="7" fill="#1c1033"/><ellipse cx="41" cy="32" rx="6.4" ry="7" fill="#1c1033"/>
-    <circle cx="23" cy="32.6" r="2.6" fill="url(#eg)"/><circle cx="41" cy="32.6" r="2.6" fill="url(#eg)"/>
-    <path d="M32 38 L28.6 45 H35.4Z" fill="#1c1033"/>
-    <path d="M23 52 V45 M28 52 V47 M32 52 V47 M36 52 V47 M41 52 V45" stroke="${O}" stroke-width="2" stroke-linecap="round"/>
-    <path d="M16 24 C17 20 20 18 24 17" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" opacity=".7"/>`),
+  lich: hero({
+    robe: true, b1: '#4a3a8c', b2: '#1a1244', defs: Rg('or', '#f0fdf4', '#16a34a', .4, .35, .75),
+    head: `<circle cx="32" cy="27" r="13" fill="#f4efe0" ${ST}/>`, noFace: true,
+    back: `<path d="M12 58 L14 38 C16 46 18 50 22 52Z M52 58 L50 38 C48 46 46 50 42 52Z" fill="#2a1d5c" ${ST}/>`,
+    chest: `<path d="M24 40 H40 M25 45 H39 M26 50 H38" stroke="#e5ddc6" stroke-width="2.6" stroke-linecap="round"/><path d="M14 57 Q32 63 50 57" fill="none" stroke="#4ade80" stroke-width="2.4" stroke-linecap="round" opacity=".9"/>`,
+    hold: `<path d="M54 63 V18" stroke="${O}" stroke-width="5" stroke-linecap="round"/><path d="M54 63 V18" stroke="#6b7280" stroke-width="2.6" stroke-linecap="round"/><circle cx="54" cy="13" r="7.6" fill="url(#or)" ${ST}/><circle cx="52" cy="12" r="1.8" fill="${O}"/><circle cx="56.4" cy="12" r="1.8" fill="${O}"/><path d="M52.4 16.4 h3" stroke="${O}" stroke-width="1.4"/><circle cx="49.4" cy="52" r="3.3" fill="#f4efe0" ${ST}/>`,
+    hat: `<ellipse cx="25.6" cy="27" rx="4.4" ry="5" fill="#1c1033"/><ellipse cx="38.4" cy="27" rx="4.4" ry="5" fill="#1c1033"/><circle cx="25.6" cy="27.6" r="2.1" fill="#86efac"/><circle cx="38.4" cy="27.6" r="2.1" fill="#86efac"/><path d="M32 31.6 L30 35 H34Z" fill="#1c1033"/><path d="M26 37.6 V35.4 M29 38.4 V36 M32 38.6 V36 M35 38.4 V36 M38 37.6 V35.4" stroke="${O}" stroke-width="1.4" stroke-linecap="round"/><path d="M18 14 L20 3 L26 10 L32 1 L38 10 L44 3 L46 14Z" fill="#fbbf24" ${ST}/><circle cx="32" cy="7" r="2" fill="#a855f7" stroke="${O}" stroke-width="1"/>`,
+  }),
 
-  dragon: wrap(L('dg', '#fde68a', '#d97706') + L('sn', '#fef3c7', '#f59e0b') + L('hn', '#fecaca', '#9f1239') + Rg('ey', '#fff', '#ef4444', .5, .5, .5), `
-    <path d="M16 22 C6 18 2 8 6 1 C12 6 18 8 24 12Z" fill="url(#hn)" ${ST}/><path d="M48 22 C58 18 62 8 58 1 C52 6 46 8 40 12Z" fill="url(#hn)" ${ST}/>
-    <path d="M26 12 L32 1 L38 12Z" fill="url(#hn)" ${ST}/>
-    <path d="M8 34 C8 20 18 12 32 12 C46 12 56 20 56 34 C56 44 50 52 44 54 L20 54 C14 52 8 44 8 34Z" fill="url(#dg)" ${ST}/>
-    <path d="M18 40 C18 34 24 32 32 32 C40 32 46 34 46 40 L46 52 C46 57 40 60 32 60 C24 60 18 57 18 52Z" fill="url(#sn)" ${ST}/>
-    <ellipse cx="26.5" cy="44" rx="2.4" ry="3.2" fill="#9a3412"/><ellipse cx="37.5" cy="44" rx="2.4" ry="3.2" fill="#9a3412"/>
-    <path d="M12 28 L26 33 L25 37 L13 34Z M52 28 L38 33 L39 37 L51 34Z" fill="url(#ey)" ${S(1.8)}/>
-    <rect x="17.6" y="29.6" width="1.8" height="3.6" rx=".8" transform="rotate(20 18.5 31)" fill="${O}"/><rect x="44.6" y="29.6" width="1.8" height="3.6" rx=".8" transform="rotate(-20 45.5 31)" fill="${O}"/>
-    <path d="M22 54 L24 59 L26 55 M38 55 L40 59 L42 54" fill="#fff" ${S(1.4)}/>
-    <path d="M14 38 l2 0 M12 43 l2 0 M50 38 l2 0 M50 43 l2 0" stroke="#b45309" stroke-width="2" stroke-linecap="round"/>`),
+  dragon: hero({
+    b1: '#ffd166', b2: '#e8902a', boots: '#e8902a', s1: '#ffd980', s2: '#e8902a',
+    back: `<path d="M16 40 C2 36 0 20 4 8 C10 16 14 18 20 20Z" fill="#ef5b3a" ${ST}/><path d="M48 40 C62 36 64 20 60 8 C54 16 50 18 44 20Z" fill="#ef5b3a" ${ST}/><path d="M42 58 C60 60 63 46 58 38 C56 46 50 52 40 53Z" fill="#f5a23a" ${ST}/><path d="M56 44 l5 -2 -2 5z" fill="#fff3d0" ${S(1)}/>`,
+    hairB: `<path d="M20 18 L14 3 L27 12Z" fill="#fff3d0" ${ST}/><path d="M44 18 L50 3 L37 12Z" fill="#fff3d0" ${ST}/>`,
+    chest: `<path d="M26 40 Q32 38 38 40 L38 55 Q32 59 26 55Z" fill="#fff3c8" ${ST}/><path d="M26 45 H38 M26 50 H38" stroke="#f0cd80" stroke-width="1.4"/>`,
+    angry: true, noBlush: true, mouth: 'none', eye: '#7a1d10', eyeY: 25.4,
+    lower: `<ellipse cx="32" cy="33.6" rx="9.6" ry="6.6" fill="#ffe7a6" ${ST}/><ellipse cx="28.6" cy="32.6" rx="1.2" ry="1.8" fill="#9a3412"/><ellipse cx="35.4" cy="32.6" rx="1.2" ry="1.8" fill="#9a3412"/><path d="M26.6 36.4 Q32 39.6 37.4 36.4" fill="none" stroke="${O}" stroke-width="1.5" stroke-linecap="round"/><path d="M28.4 36.8 l1 2.6 1.2-2.2 M35.6 36.8 l-1 2.6 -1.2-2.2" fill="#fff" ${S(.8)}/><path d="M32 12 L29.6 18 H34.4Z M27 14 L25.6 19 H29Z M37 14 L38.4 19 H35Z" fill="#ef5b3a" ${S(1)}/>`,
+  }),
 };
 
 // ───────────────────────── ИКОНКИ ИНТЕРФЕЙСА ─────────────────────────

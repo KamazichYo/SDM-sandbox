@@ -283,7 +283,8 @@ export class Game {
         if (sup === 'bard') o.aspd += 0.10 + 0.05 * t.rank; else o.dmgb += 0.12 + 0.06 * t.rank;
       }
     }
-    for (const t of this.grid) {
+    for (let i = 0; i < CELLS; i++) {
+      const t = this.grid[i];
       if (!t) continue;
       t.pulse = Math.max(0, t.pulse - dt * 6);
       const c = CARDS[t.card];
@@ -292,6 +293,7 @@ export class Game {
       if (t.cd > 0) continue;
       const e = this.pick(c.target);
       if (!e) { t.cd = 0; t.ramp = 0; t.lastTarget = null; continue; }
+      t.face = e.x < cellCenter(i)[0] ? -1 : 1;
       c.fire(this, t, e, this.stat(t));
       t.cd += c.rate;
     }
